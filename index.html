@@ -89,12 +89,12 @@ footer{max-width:1240px;margin:auto;padding:16px;font-size:14px;color:var(--mut)
 <div id="map" aria-label="Kaart van Hakuba"></div>
 <div id="side"><section id="route" hidden><h2>Looproute</h2><select id="from" aria-label="Startpunt"><option value="hotel">Start: hotel</option><option value="me">Start: mijn locatie</option></select><ol id="stops"></ol><label style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" id="back" style="width:22px;height:22px;flex:none"> Terug naar het hotel</label><p id="sum" aria-live="polite"></p><div class="act"><a id="gm" target="_blank" rel="noopener">Open in Google Maps</a><button id="clear">Wis route</button></div></section><section id="card" aria-live="polite"></section><h2 id="count"></h2><ul id="list"></ul><div id="empty" hidden><p>Niets gevonden met deze filters.</p><button id="reset">Filters wissen</button></div></div>
 </main>
-<footer><p>Kaart: © OpenStreetMap-bijdragers. Looproutes: OSRM via FOSSGIS. Afstanden in de lijst zijn hemelsbreed. Routes volgen straten en paden, maar weten niet welke in de winter geruimd zijn. In sneeuw loop je langzamer dan de aangegeven tijd.</p><p>Plaatsgegevens en gebruikelijke openingstijden: Google Maps, 26 december 2026. Controleer tijden op de dag zelf. "Nu" rekent met de tijd in Japan.</p></footer>
+<footer><p>Kaart: © OpenStreetMap-bijdragers. Looproutes: OSRM via FOSSGIS. Afstanden in de lijst zijn hemelsbreed. Routes volgen straten en paden, maar weten niet welke in de winter geruimd zijn. In sneeuw loop je langzamer dan de aangegeven tijd.</p><p>Plaatsgegevens en gebruikelijke openingstijden: Google Maps, 26 december 2026. Controleer tijden op de dag zelf. Reserveren gaat via de site van de zaak of een boekingssite. "Nu" rekent met de tijd in Japan.</p></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),H={n:'Hosonokan',s:'Jullie hotel',t:'hotel',la:36.7019069,lo:137.8440522,p:'ChIJK8RpUP3N918RlFLCLxacxLE',d:'Startpunt van alle afstanden. Eigen onsen in het hotel.'};
-const T={hotel:['Hotel','M4 20V4h9v16M13 9h7v11M2 20h20M7 8h3M7 12h3M7 16h3'],lift:['Liften','M3 6l18-3M12 4.500v4M6 9h12v9H6zM6 13h12M12 9v9'],bar:['Après en bars','M5 8h11v12H5zM16 11h4v6h-4M5 8c0-4 11-4 11 0M9 12v5M12 12v5'],eten:['Restaurants','M6 3v7M9 3v7M3 3v5c0 3 6 3 6 0M6 11v10M17 3c-3 2-3 8 0 10v8M17 3v18'],cafe:['Cafés','M4 9h13v6c0 6-13 6-13 0zM17 10h3v5h-3M8 3v3M12 3v3'],bus:['Vervoer','M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.01M16 14h.01'],ski:['Skiverhuur','M7 3v15c0 3-3 3-3 1M13 3v15c0 3-3 3-3 1M19 3v17M17 17h4'],onsen:['Onsen','M4 13c0 9 16 9 16 0M8 14c-2-3 2-4 0-8M12 14c-2-3 2-5 0-10M16 14c-2-3 2-4 0-8'],shop:['Winkels','M5 8h14l-1 12H6zM9 8c0-6 6-6 6 0'],zorg:['Zorg','M9 3h6v6h6v6h-6v6H9v-6H3V9h6z']};
+const T={hotel:['Hotel','M4 20V4h9v16M13 9h7v11M2 20h20M7 8h3M7 12h3M7 16h3'],lift:['Liften','M3 6l18-3M12 4.500v4M6 9h12v9H6zM6 13h12M12 9v9'],bar:['Après en bars','M5 8h11v12H5zM16 11h4v6h-4M5 8c0-4 11-4 11 0M9 12v5M12 12v5'],eten:['Restaurants','M6 3v7M9 3v7M3 3v5c0 3 6 3 6 0M6 11v10M17 3c-3 2-3 8 0 10v8M17 3v18'],cafe:['Cafés','M4 9h13v6c0 6-13 6-13 0zM17 10h3v5h-3M8 3v3M12 3v3'],bus:['Vervoer','M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.01M16 14h.01'],ski:['Skiverhuur','M7 3v15c0 3-3 3-3 1M13 3v15c0 3-3 3-3 1M19 3v17M17 17h4'],onsen:['Onsen','M4 13c0 9 16 9 16 0M8 14c-2-3 2-4 0-8M12 14c-2-3 2-5 0-10M16 14c-2-3 2-4 0-8'],shop:['Winkels','M5 8h14l-1 12H6zM9 8c0-6 6-6 6 0'],atm:['Pinautomaten','M3 6h18v12H3zM7 6v12M17 6v12M12 9v6M10 12h4'],zorg:['Zorg','M9 3h6v6h6v6h-6v6H9v-6H3V9h6z']};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${T[k][1]}"/></svg>`,star='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg>';
 // n naam, h uren (24u, 26 = 02:00), c gesloten dagen (0=zo), x afwijkende dagen
 const P=[
@@ -126,7 +126,7 @@ const P=[
 {n:'Head cafe',t:'cafe',la:36.7007016,lo:137.8393556,p:'ChIJv02-mwjO918RLTUWQdEWnTE',h:'8-17',c:[4],d:'Ontbijt en lunch vlak bij de piste.'},
 {n:"What's Good Cafe",t:'cafe',la:36.6981389,lo:137.8415216,p:'ChIJlVjTekrP918RKBRME0vOkOY',h:'7-15',c:[3,4],d:'Pannenkoeken en stevig ontbijt.'},
 {n:'Sounds Like Café',t:'cafe',la:36.690753,lo:137.8415744,p:'ChIJVUiaFgLO918RYteRZIWoaUo',h:'8:30-16',c:[0,6],d:'Brunch, burgers en taart in Echoland.'},
-{n:'Happo Bus Terminal',t:'bus',la:36.701586,lo:137.8457306,p:'ChIJhda7bf3N918Ra1-RQSZAbXY',h:'8-16:30',d:'Bussen naar Nagano, Tokio en andere skigebieden. De tijden gelden voor de infobalie. Met lockers.'},
+{n:'Happo Bus Terminal',t:'bus',la:36.701586,lo:137.8457306,p:'ChIJhda7bf3N918Ra1-RQSZAbXY',h:'8-16:30',d:'Bussen naar Nagano, Tokio en andere skigebieden. De tijden gelden voor de infobalie. Met lockers en volgens skigidsen een pinautomaat.'},
 {n:'Hakuba Station',t:'bus',la:36.6957347,lo:137.8635273,p:'ChIJuZRhiAPS918RpJ-tRh6RNwA',d:'Treinstation. Neem bus of taxi.'},
 {n:'Woody Rental Happo',t:'ski',la:36.7019664,lo:137.8436749,p:'ChIJ28QwbAjO918ReB6_sY4nHzw',h:'7-18',d:'Praktisch naast het hotel. Ook slijpen en waxen.'},
 {n:'Hakuba Mountain Lounge',t:'ski',la:36.7015888,lo:137.8453779,p:'ChIJyWDJbv3N918RnhXvMTQa7co',h:'7-18',d:'Verhuur tegenover de busterminal.'},
@@ -135,13 +135,51 @@ const P=[
 {n:'Hakuba Happo Onsen',t:'onsen',la:36.7007644,lo:137.8459995,p:'ChIJ62jMcv3N918RI5_dvBajlIk',h:'10-21',d:'Binnen- en buitenbad. Druk direct na liftsluiting.'},
 {n:'Satonoyu',t:'onsen',la:36.7003051,lo:137.8424016,p:'ChIJaf26tgfO918RCB5lgeLjSWs',h:'13-20',c:[3],d:'Klein en eenvoudig. Alleen contant.'},
 {n:'Mimizuku Onsen',t:'onsen',la:36.697388,lo:137.855595,p:'ChIJaZU2ZwDS918R07Ep2HwCtxA',h:'10-21',d:'Binnen- en buitenbad.'},
-{n:'Lawson Happo',t:'shop',la:36.7008609,lo:137.8468377,p:'ChIJ1ckdmv3N918R6u-UfqB67vk',h:'0-24',d:'Dichtstbijzijnde gemakswinkel, met geldautomaat (pinnen).'},
+{n:'Lawson Happo',t:'shop',la:36.7008609,lo:137.8468377,p:'ChIJ1ckdmv3N918R6u-UfqB67vk',h:'0-24',d:'Dichtstbijzijnde gemakswinkel, met pinautomaat en wisselautomaat voor buitenlands geld. De pinautomaat werkt volgens Google van 06:00 tot 24:00.'},
 {n:'A-COOP Hakuba',t:'shop',la:36.697813,lo:137.861042,p:'ChIJN9FDzwbS918Rtj2n0XSqriE',h:'9:30-19:30',x:{0:'9-19:30'},d:'Supermarkt met verse producten.'},
 {n:'Delicia Hakuba',t:'shop',la:36.7013298,lo:137.8651935,p:'ChIJ031BRwjS918ROERuWQFr7Ek',h:'9-21',d:'Supermarkt met een apotheek in de winkel.'},
-{n:'The Big Hakuba',t:'shop',la:36.6864975,lo:137.8565645,p:'ChIJS2LVlPHR918RxDdR2AaiU2M',h:'9-22',d:'Grote, goedkope supermarkt. Ook skihandschoenen en een 100-yenhoek.'},
+{n:'The Big Hakuba',t:'shop',la:36.6864975,lo:137.8565645,p:'ChIJS2LVlPHR918RxDdR2AaiU2M',h:'9-22',d:'Grote, goedkope supermarkt. Ook skihandschoenen en een 100-yenhoek. Volgens een skigids met pinautomaat.'},
+{n:'7-Eleven bij het station',t:'atm',la:36.6959947,lo:137.8627445,p:'ChIJuXmMXQDT918R2msJDIAPBgU',h:'0-24',d:'Gemakswinkel. Vrijwel elke 7-Eleven heeft een Seven Bank-automaat voor buitenlandse passen, maar die van dit filiaal is niet apart bevestigd.'},
+{n:'Postkantoor Hakuba (ATM)',t:'atm',la:36.6973637,lo:137.8632987,p:'ChIJA7nnJnPT918RlQHZWVqVwXQ',h:'8:45-19',x:{0:'9-17',6:'9-17'},d:'Automaat van Japan Post Bank, accepteert de meeste buitenlandse passen.'},
+{n:'7-Eleven Misorano',t:'atm',la:36.683224,lo:137.8519446,p:'ChIJJ4DoA-zR918RbYRdVSAFR9Y',h:'0-24',d:'Seven Bank-automaat, dag en nacht. Geschikt voor buitenlandse passen. Ten zuiden van Echoland.'},
+{n:'7-Eleven Iwatake',t:'atm',la:36.7136052,lo:137.8737966,p:'ChIJH9kXHazN918RYyIIVPsyDKM',h:'0-24',d:'Gemakswinkel met pinautomaat, dag en nacht. Handig bij een dag skiën in Iwatake.'},
 {n:'Hakuba International Clinic',t:'zorg',la:36.6942496,lo:137.8457973,p:'ChIJwaqCSGTP918RA8vewrQvQHY',h:'10-16:30',tel:'+81 261-85-2264',d:'Engelssprekende arts. Duur, dus houd je reisverzekering bij de hand.'},
 {n:'Kurita Clinic',t:'zorg',la:36.6958359,lo:137.860417,p:'ChIJgaRijwLS918RjdrKYI1pAcI',h:'14-17',c:[0],x:{1:'8:30-11:30,15-17',4:'15-17',5:'15:30-17',6:'8:30-11:30'},tel:'+81 261-72-2428',d:'Arts met röntgen. Alleen contant.'},
 {n:'Ohta Pharmacy',t:'zorg',la:36.6947518,lo:137.8621507,p:'ChIJtYF6rwPS918R_A2ZHf6S4fE',h:'9-19',c:[0],tel:'+81 261-72-5593',d:'Engelssprekende apotheek bij het station.'}];
+// b = boeken, bt = knoptekst, w = website, tel, r = reserveren/betalen, a = pinautomaat
+const X={"Unjaune": {"b": "https://www.tablecheck.com/en/unjaune-hakuba"},
+"hybrid": {"b": "https://www.tablecheck.com/en/hybrid-hakuba", "w": "https://www.hybridhakuba.com/restaurant", "tel": "+81 70-3312-0852"},
+"Izakaya Hie": {"b": "https://www.tablecheck.com/en/izakaya-hie/reserve", "tel": "+81 261-72-8035", "r": "In de winter is reserveren nodig."},
+"Hakuba Taproom": {"b": "https://www.tablecheck.com/en/hakuba-taproom", "tel": "+81 261-75-0075"},
+"The Rabbit Hole": {"b": "https://www.tablecheck.com/en/hakuba-therabbithole/reserve", "tel": "+81 50-4560-4817", "r": "Afzeggen op de dag zelf of niet komen kost ¥3.000 per persoon."},
+"Tori Co.": {"b": "https://www.tablecheck.com/en/hakuba-tori-co/reserve/landing", "w": "https://hakubahospitalitygroup.com/winter/restaurants/tori-co/", "tel": "+81 50-4560-4819", "r": "Neemt geen contant geld aan. Laat afzeggen kost geld; zie de voorwaarden bij het boeken."},
+"Yakiniku Gyu Zanmai": {"b": "https://www.tablecheck.com/en/gyuzanmai-hakuba", "tel": "+81 261-85-2117"},
+"NEO和食堂 一成": {"tel": "+81 261-85-6032"},
+"Ohyokkuri": {"w": "https://ohyokkuri.com/", "tel": "+81 261-72-2661", "r": "Neemt geen reserveringen aan. Kom vóór openingstijd."},
+"Sobasyubou ZEN": {"w": "https://zen.artbi.net/", "tel": "+81 261-72-3637", "r": "Alleen diner is te reserveren, per telefoon (09:00–21:00) of e-mail: zen@artbi.net. Lunch is zonder reservering."},
+"Sounds Like Café": {"w": "https://sounds-like-cafe.com/", "tel": "+81 261-72-2040"},
+"Izakaya Cakuichi": {"tel": "+81 261-85-2269"},
+"Hummingbird": {"tel": "+81 261-72-7788"},
+"Nonjae": {"tel": "+81 261-72-5566"},
+"What's Good Cafe": {"tel": "+81 80-2571-5660"},
+"The Clubhouse Café & Bar": {"tel": "+81 50-4560-4829"},
+"Bar Refuel": {"tel": "+81 261-85-0907"},
+"The Pub 英国調パブ": {"tel": "+81 261-72-4453"},
+"Happo Gondola Station": {"b": "https://www.hakubavalley.com/en/ticket_en/onlinewebshop_en/", "bt": "Skipas kopen", "tel": "+81 261-72-3280"},
+"Happo-One Nakiyama": {"b": "https://www.hakubavalley.com/en/ticket_en/onlinewebshop_en/", "bt": "Skipas kopen", "tel": "+81 261-72-2715"},
+"Rhythm Happo": {"b": "https://rhythmjapan.com/rhythm-happo-hakuba", "bt": "Huur online", "tel": "+81 261-72-3288", "r": "Tot 48 uur vooraf gratis annuleren."},
+"Central Snowsports Happo": {"b": "https://hakuba.bookfast.jp/public/booking/order02.jsf?vid=f808ad9639e1435d0139e219f3b404de", "bt": "Huur online", "tel": "+81 261-85-0506"},
+"Woody Rental Happo": {"b": "https://www.klook.com/activity/31516-skiboard-snowboard-rentals-nagano", "bt": "Huur via Klook", "tel": "+81 261-72-9595", "r": "Woody heeft meerdere winkels in Happo; controleer bij het boeken welke het is."},
+"Hakuba Mountain Lounge": {"tel": "+81 261-85-0521"},
+"Hakuba Happo Onsen": {"w": "https://hakuba.com/plan-your-trip/onsen/happo-no-yu/", "tel": "+81 261-72-5705"},
+"Satonoyu": {"tel": "+81 261-72-6541"},
+"Mimizuku Onsen": {"tel": "+81 261-72-6542"},
+"Happo Bus Terminal": {"tel": "+81 261-72-3066", "a": 1},
+"Lawson Happo": {"a": 1},
+"The Big Hakuba": {"a": 1, "tel": "+81 261-72-5133"},
+"A-COOP Hakuba": {"tel": "+81 261-72-6000"},
+"Delicia Hakuba": {"tel": "+81 261-72-6511"}};
+P.forEach(p=>Object.assign(p,X[p.n]||{}));for(const k in X)if(!P.some(p=>p.n===k))console.warn('onbekend',k);
 const D=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
 const xy=p=>{p.x=(p.lo-H.lo)*111320*Math.cos(H.la*Math.PI/180);p.y=(H.la-p.la)*111000;p.m=Math.hypot(p.x,p.y)};
 [H,...P].forEach(xy);P.sort((a,b)=>a.m-b.m);
@@ -158,12 +196,12 @@ let R=[],from='hotel',back=false,me=null,line=null,marks={},seq=0;
 let S={t:'',q:'',when:'',day:'1',hour:'1140',sel:H.p},shown=P;
 const at=()=>S.when==='plan'?(+S.hour>=1440?[(+S.day+1)%7,+S.hour-1440]:[+S.day,+S.hour]):nowJ();
 const stat=p=>{const o=isOpen(p,...at()),pl=S.when==='plan';return o===null?['meta','Tijden onbekend']:o?['open',pl?'Dan open':'Nu open']:['shut',pl?'Dan dicht':'Nu dicht']};
-const chips=()=>{$('chips').innerHTML=[['','Alles',''],['fav','Bewaard',star],...Object.keys(T).slice(1).map(k=>[k,T[k][0],ic(k)])].map(([k,n,i])=>`<button data-t="${k}" aria-pressed="${S.t===k}">${i}${n}</button>`).join('')};
+const chips=()=>{$('chips').innerHTML=[['','Alles',''],['fav','Bewaard',star],['book','Online boeken',''],...Object.keys(T).slice(1).map(k=>[k,T[k][0],ic(k)])].map(([k,n,i])=>`<button data-t="${k}" aria-pressed="${S.t===k}">${i}${n}</button>`).join('')};
 const maps=p=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' Hakuba')}&query_place_id=${p.p}`;
 const card=()=>{const p=P.find(a=>a.p===S.sel)||H,h=p===H,[c,t]=h?['','']:stat(p),d=at()[0];
-$('card').innerHTML=`<h2>${esc(p.n)}</h2><p class="meta">${h?p.s:esc(p.s||T[p.t][0])+' · '+dist(p.m)+' · ca. '+walk(p.m)+' min lopen'}</p>${h?'':`<p><span class="${c}">${t}</span>${p.h?' · '+D[d].toLowerCase()+' '+hrs(p,d).toLowerCase():''}</p>`}<p>${esc(p.d)}</p>${p.f?'<p><strong>Vooral vis op de kaart.</strong></p>':''}${p.tel?`<p>Telefoon: <a href="tel:${p.tel.replace(/[ -]/g,'')}" style="color:inherit">${p.tel}</a></p>`:''}<div class="act">${h?'':`<button class="go" data-r="${p.p}">Route hierheen</button><button data-a="${p.p}">${R.includes(p.p)?'Uit route':'Voeg stop toe'}</button>`}<a href="${maps(p)}" target="_blank" rel="noopener">Google Maps</a>${h?'':`<button data-f="${p.p}" class="${fav.includes(p.p)?'on':''}">${star}${fav.includes(p.p)?'Bewaard':'Bewaar'}</button>`}</div>${p.h?`<details id="hrs"><summary>Tijden per dag</summary>${[1,2,3,4,5,6,0].map(i=>`<div><span>${D[i]}</span><span>${hrs(p,i)}</span></div>`).join('')}</details>`:''}`};
+$('card').innerHTML=`<h2>${esc(p.n)}</h2><p class="meta">${h?p.s:esc(p.s||T[p.t][0])+' · '+dist(p.m)+' · ca. '+walk(p.m)+' min lopen'}</p>${h?'':`<p><span class="${c}">${t}</span>${p.h?' · '+D[d].toLowerCase()+' '+hrs(p,d).toLowerCase():''}</p>`}<p>${esc(p.d)}</p>${p.f?'<p><strong>Vooral vis op de kaart.</strong></p>':''}${p.r?`<p>${esc(p.r)}</p>`:''}<div class="act">${h?'':`${p.b?`<a class="go" href="${p.b}" target="_blank" rel="noopener">${p.bt||'Reserveer online'}</a>`:''}<button ${p.b?'':'class="go"'} data-r="${p.p}">Route hierheen</button><button data-a="${p.p}">${R.includes(p.p)?'Uit route':'Voeg stop toe'}</button>`}<a href="${maps(p)}" target="_blank" rel="noopener">Google Maps</a>${p.w?`<a href="${p.w}" target="_blank" rel="noopener">Website</a>`:''}${p.tel?`<a href="tel:${p.tel.replace(/[ -]/g,'')}">Bel ${p.tel}</a>`:''}${h?'':`<button data-f="${p.p}" class="${fav.includes(p.p)?'on':''}">${star}${fav.includes(p.p)?'Bewaard':'Bewaar'}</button>`}</div>${p.h?`<details id="hrs"><summary>Tijden per dag</summary>${[1,2,3,4,5,6,0].map(i=>`<div><span>${D[i]}</span><span>${hrs(p,i)}</span></div>`).join('')}</details>`:''}`};
 const list=()=>{const q=S.q.trim().toLowerCase();
-shown=P.filter(p=>(!S.t||(S.t==='fav'?fav.includes(p.p):p.t===S.t))&&(!q||[p.n,p.s,p.d,T[p.t][0]].join(' ').toLowerCase().includes(q))&&(!S.when||isOpen(p,...at())));
+shown=P.filter(p=>(!S.t||(S.t==='fav'?fav.includes(p.p):S.t==='book'?p.b:p.t===S.t||S.t==='atm'&&p.a))&&(!q||[p.n,p.s,p.d,T[p.t][0],p.a?'pinautomaat atm':'',p.b?'reserveren online':''].join(' ').toLowerCase().includes(q))&&(!S.when||isOpen(p,...at())));
 $('count').textContent=shown.length+(shown.length===1?' plek':' plekken')+', dichtstbij eerst';
 $('empty').hidden=!!shown.length;
 $('list').innerHTML=shown.map(p=>{const[c,t]=stat(p),f=fav.includes(p.p);return`<li><button class="row" data-p="${p.p}">${ic(p.t)}<span><strong>${esc(p.n)}</strong><small class="${c}">${t}</small></span><span>${dist(p.m)}</span></button><button class="star ${f?'on':''}" data-f="${p.p}" aria-pressed="${f}" aria-label="${esc(p.n)} bewaren">${star}</button></li>`}).join('');
