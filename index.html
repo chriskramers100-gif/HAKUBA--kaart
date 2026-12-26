@@ -202,6 +202,24 @@ const X={"Unjaune": {"b": "https://www.tablecheck.com/en/unjaune-hakuba"},
 "A-COOP Hakuba": {"tel": "+81 261-72-6000"},
 "Delicia Hakuba": {"tel": "+81 261-72-6511"}};
 P.forEach(p=>Object.assign(p,X[p.n]||{}));for(const k in X)if(!P.some(p=>p.n===k))console.warn('onbekend',k);
+// l = extra links, pr = gemiddelde prijs diner p.p. in yen
+const L={"Unjaune": {"l": [["Instagram", "https://www.instagram.com/unjaunehakuba/"]], "pr": 3500},
+"Yakiniku Gyu Zanmai": {"l": [["Menu (Japans)", "https://www.gyuzanmai.com/menu-excellent.html"]], "w": "https://www.gyuzanmai.com/", "pr": 6000},
+"Izakaya Hie": {"l": [["Instagram", "https://www.instagram.com/izakayahie/"]], "pr": 4500},
+"NEO和食堂 一成": {"b": "https://www.tablecheck.com/nl/issei", "pr": 12500, "f": 0, "d": "Lokale groenten, varkensvlees, tempura en shabu-shabu. Menu bevat ook sashimi. Ca. 10 plaatsen, reserveren.", "h": "17:30-20:30", "r": "In de winter alleen diner, laatste bestelling 20:30. Sluitingsdag niet bekend."},
+"Hakuba Taproom": {"l": [["Instagram", "https://www.instagram.com/hakubataproom/"]], "w": "https://bairdbeer.com/pages/hakuba-1", "pr": 3500, "d": "Craftbier van de tap. Burgers, chicken parmy, steak frites, lasagne en chili."},
+"The Rabbit Hole": {"l": [["Instagram", "https://www.instagram.com/therabbitholehakuba/"]], "w": "https://hakubahospitalitygroup.com/winter/restaurants/the-rabbit-hole/"},
+"The Clubhouse Café & Bar": {"l": [["Instagram", "https://www.instagram.com/the_clubhouse_hakuba/"]]},
+"Hakuba Après by HHG": {"l": [["Instagram", "https://www.instagram.com/hakuba.apres/"]]},
+"HAKUBAR": {"l": [["Instagram", "https://www.instagram.com/hakubar898/"]]},
+"Bar Refuel": {"l": [["Instagram", "https://www.instagram.com/barrefuelhakuba/"]], "d": "Après-ski en tot laat. Burgers, takoyaki, pittige ramen en snacks."},
+"Mocking Bird": {"l": [["Facebook", "https://www.facebook.com/mockingbird.hakva/"]]},
+"The Pub 英国調パブ": {"l": [["Facebook", "https://www.facebook.com/thepubhakuba/"]]},
+"What's Good Cafe": {"l": [["Instagram", "https://www.instagram.com/whatsgood.cafe.hakuba/"]], "d": "Pannenkoeken, chicken and waffles, focaccia BLT, smoothies en koffie."},
+"Sounds Like Café": {"l": [["Instagram", "https://www.instagram.com/soundslikecafe_hakuba/"]]},
+"Hummingbird": {"l": [["Tabelog", "https://s.tabelog.com/en/nagano/A2005/A200503/20009039"]]},
+"Nonjae": {"l": [["Gurunavi", "https://gurunavi.com/en/nccu600/rst/"]], "pr": 1500}};
+P.forEach(p=>Object.assign(p,L[p.n]||{}));for(const k in L)if(!P.some(p=>p.n===k))console.warn('onbekend',k);
 const D=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
 const xy=p=>{p.x=(p.lo-H.lo)*111320*Math.cos(H.la*Math.PI/180);p.y=(H.la-p.la)*111000;p.m=Math.hypot(p.x,p.y)};
 [H,...P].forEach(xy);P.sort((a,b)=>a.m-b.m);
@@ -290,7 +308,7 @@ let gt=0;const later=()=>{if(!gt)gt=setTimeout(()=>{gt=0;group()},120)};
 /* plekken */
 const chips=()=>{$('chips').innerHTML=[['','Alles',''],['fav','Bewaard',star],['book','Online boeken',''],...Object.keys(T).slice(1).map(k=>[k,T[k][0],ic(k)])].map(([k,n,i])=>`<button data-t="${k}" aria-pressed="${S.t===k}">${i}${n}</button>`).join('')};
 const card=()=>{const p=find(S.sel),h=p===H,[c,t]=h?['','']:stat(p),d=at()[0];$('peek').innerHTML=`<span><strong>${esc(p.n)}</strong><small>${h?'Jullie hotel':`<span class="${c}">${t}</span> · ${dist(p.m)} · ${esc(p.s||T[p.t][0])}`}</small></span><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>`;const f=fav.includes(p.p),op=$('hrs')?.open&&card.id===p.p;card.id=p.p;
-$('card').innerHTML=`<h2>${esc(p.n)}</h2><p class="meta">${h?p.s:esc(p.s||T[p.t][0])+' · '+dist(p.m)+' · ca. '+walk(p.m)+' min lopen'}</p>${h?'':`<p><span class="${c}">${t}</span>${p.h?' · '+D[d].toLowerCase()+' '+hrs(p,d).toLowerCase():''}</p>`}<p>${esc(p.d)}</p>${p.f?'<p><strong>Vooral vis op de kaart.</strong></p>':''}${p.r?`<p>${esc(p.r)}</p>`:''}<div class="act">${h?'':`${p.b?`<a class="go" href="${p.b}" target="_blank" rel="noopener">${p.bt||'Reserveer online'}</a>`:''}<button class="${p.b?'alt':'go'}" data-r="${p.p}">Route hierheen</button><button data-a="${p.p}">${R.includes(p.p)?'Uit route':'Voeg stop toe'}</button>`}${p.tel?`<a href="tel:${p.tel.replace(/[ -]/g,'')}">Bel ${p.tel}</a>`:''}${p.w?`<a href="${p.w}" target="_blank" rel="noopener">Website</a>`:''}<a href="${maps(p)}" target="_blank" rel="noopener">Google Maps</a>${h?'':`<button data-f="${p.p}" class="${f?'on':''}">${star}${f?'Bewaard':'Bewaar'}</button>`}</div>${p.h?`<details id="hrs"${op?' open':''}><summary>Tijden per dag</summary>${[1,2,3,4,5,6,0].map(i=>`<div><span>${D[i]}</span><span>${hrs(p,i)}</span></div>`).join('')}</details>`:''}`};
+$('card').innerHTML=`<h2>${esc(p.n)}</h2><p class="meta">${h?p.s:esc(p.s||T[p.t][0])+' · '+dist(p.m)+' · ca. '+walk(p.m)+' min lopen'}</p>${h?'':`<p><span class="${c}">${t}</span>${p.h?' · '+D[d].toLowerCase()+' '+hrs(p,d).toLowerCase():''}</p>`}<p>${esc(p.d)}</p>${p.f?'<p><strong>Vooral vis op de kaart.</strong></p>':''}${p.pr?`<p>Diner gemiddeld ca. ¥${String(p.pr).replace(/\B(?=(\d{3})+$)/g,'.')} per persoon.</p>`:''}${p.r?`<p>${esc(p.r)}</p>`:''}<div class="act">${h?'':`${p.b?`<a class="go" href="${p.b}" target="_blank" rel="noopener">${p.bt||'Reserveer online'}</a>`:''}<button class="${p.b?'alt':'go'}" data-r="${p.p}">Route hierheen</button><button data-a="${p.p}">${R.includes(p.p)?'Uit route':'Voeg stop toe'}</button>`}${(p.l||[]).concat(p.w?[['Website',p.w]]:[]).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}${p.tel?`<a href="tel:${p.tel.replace(/[ -]/g,'')}">Bel ${p.tel}</a>`:''}<a href="${maps(p)}" target="_blank" rel="noopener">${/bar|eten|cafe/.test(p.t)?"Foto's en menu (Google Maps)":'Google Maps'}</a>${h?'':`<button data-f="${p.p}" class="${f?'on':''}">${star}${f?'Bewaard':'Bewaar'}</button>`}</div>${p.h?`<details id="hrs"${op?' open':''}><summary>Tijden per dag</summary>${[1,2,3,4,5,6,0].map(i=>`<div><span>${D[i]}</span><span>${hrs(p,i)}</span></div>`).join('')}</details>`:''}`};
 const list=()=>{const q=S.q.trim().toLowerCase();
 shown=P.filter(p=>(!S.t||(S.t==='fav'?fav.includes(p.p):S.t==='book'?p.b:p.t===S.t||S.t==='atm'&&p.a))&&(!q||[p.n,p.s,p.d,T[p.t][0],p.a?'pinautomaat atm':'',p.b?'reserveren online':''].join(' ').toLowerCase().includes(q))&&(!S.when||isOpen(p,...at())));
 $('count').textContent=shown.length+(shown.length===1?' plek':' plekken')+', dichtstbij eerst';$('empty').hidden=!!shown.length;
