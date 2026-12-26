@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hakuba kaart en routes</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hakuba kaart"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#0c1433,#f3f5ff);--mut:light-dark(#4d5678,#aeb8de);--line:light-dark(#d3d8ea,#2b3769);--map:light-dark(#1c46c7,#15308c);--fill:light-dark(#1c46c7,#4d74f0);--red:#ff4a2b;--ok:light-dark(#0a6b3b,#7fe0ae);--no:light-dark(#b0260c,#ff9d88)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:16px 16px 10px;display:grid;gap:12px;max-width:1240px;margin:auto}
+h1{font-size:32px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+input,select{height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;width:100%;font-size:16px}
+#plan{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:3px 16px 6px;scrollbar-width:none}
+#chips button{flex:none;height:44px;display:flex;align-items:center;gap:7px;padding:0 14px;border:1.5px solid var(--line);border-radius:22px;background:var(--bg);font-weight:500}
+#chips button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+</style>
+<header>
+<h1>Hakuba rond het hotel</h1>
+<div class="tools">
+<input id="q" type="search" placeholder="Zoek, bv. burger" aria-label="Zoeken">
+<select id="when" aria-label="Openingstijd"><option value="">Alle tijden</option><option value="now">Nu open</option><option value="plan">Open op…</option></select>
+<div id="plan" hidden>
+<select id="day" aria-label="Dag"><option value="1">Maandag</option><option value="2">Dinsdag</option><option value="3">Woensdag</option><option value="4">Donderdag</option><option value="5">Vrijdag</option><option value="6">Zaterdag</option><option value="0">Zondag</option></select>
+<select id="hour" aria-label="Tijd"></select></div>
+</div>
+<div id="chips" role="group" aria-label="Type"></div>
+</header>
+<style>
+main{max-width:1240px;margin:auto}
+#map{height:52vh;height:52svh;min-height:340px;background:#e9ecf5;z-index:0;font:inherit}
+.pin{padding:0;color:#12308f;background:none;border:0}
+.pin span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1c46c7;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px #0007}
+.pin svg.i{width:19px;height:19px}
+.pin.closed span{background:#74809f}
+.pin.hotel span{background:var(--red);border-radius:8px}
+.pin.sel span{outline:4px solid var(--red)}
+.pin b{position:absolute;left:38px;top:7px;font:600 14px/20px Barlow,sans-serif;white-space:nowrap;color:#0c1433;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;display:none}
+.lab .pin b,.pin.sel b{display:block}
+.pin em{position:absolute;right:-7px;top:-8px;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font:700 13px/20px Barlow,sans-serif;text-align:center}
+.me{border-radius:50%;background:#0a84ff;border:3px solid #fff;box-shadow:0 0 0 6px #0a84ff44}
+.leaflet-bar button{width:44px;height:44px;border:0;background:#fff;color:#12308f;display:grid;place-items:center}
+.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}
+#route{padding:14px 16px;border-bottom:1.5px solid var(--line)}
+#route h2{font-size:22px;margin-bottom:8px}
+#route ol{list-style:none;margin:8px 0;padding:0}
+#route li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:48px;border-bottom:1px solid var(--line)}
+#route li>b{color:var(--red)}#route li small{display:block;color:var(--mut);font-size:14px}
+#route li div{display:flex}#route li button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+#sum{font-weight:600;margin:8px 0 0}
+#card{padding:16px;border-bottom:1.5px solid var(--line)}
+#card h2{font-size:26px;overflow-wrap:anywhere}
+#card p{margin:6px 0 0}
+.meta{color:var(--mut)}
+.open{color:var(--ok);font-weight:600}.shut{color:var(--no);font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.act a,.act button{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:8px;border:1.5px solid var(--fill);background:none;color:inherit;font-weight:600;text-decoration:none}
+.act .go{background:var(--fill);color:#fff}
+.on svg{fill:var(--red);stroke:var(--red)}
+#hrs{margin-top:10px}#hrs summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#hrs div{display:grid;grid-template-columns:7em 1fr;padding:3px 0}
+#count{font-size:20px;padding:16px 16px 8px}
+#list{list-style:none;margin:0;padding:0 0 8px}
+#list li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+#list .row{flex:1;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:11px 0 11px 16px;min-height:60px}
+.row strong{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.row small{font-size:14px;color:var(--mut)}
+.row small.open{color:var(--ok)}.row small.shut{color:var(--no)}
+.row>span:last-child{font-weight:600;white-space:nowrap}
+.star{width:48px;height:48px;border:0;background:none;display:grid;place-items:center;flex:none;margin-right:6px}
+#empty{padding:8px 16px 24px}
+#empty button{height:44px;border-radius:8px;border:1.5px solid var(--fill);background:none;padding:0 16px;font-weight:600}
+footer{max-width:1240px;margin:auto;padding:16px;font-size:14px;color:var(--mut)}footer p{margin:0 0 8px;max-width:68ch}
+@media(min-width:860px){header{grid-template-columns:1fr 440px;align-items:center}#chips{grid-column:1/-1}main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);height:calc(100vh - 160px);min-height:540px}#map{height:100%;min-height:0}#side{overflow-y:auto}}
+</style>
+<main>
+<div id="map" aria-label="Kaart van Hakuba"></div>
+<div id="side"><section id="route" hidden><h2>Looproute</h2><select id="from" aria-label="Startpunt"><option value="hotel">Start: hotel</option><option value="me">Start: mijn locatie</option></select><ol id="stops"></ol><label style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" id="back" style="width:22px;height:22px;flex:none"> Terug naar het hotel</label><p id="sum" aria-live="polite"></p><div class="act"><a id="gm" target="_blank" rel="noopener">Open in Google Maps</a><button id="clear">Wis route</button></div></section><section id="card" aria-live="polite"></section><h2 id="count"></h2><ul id="list"></ul><div id="empty" hidden><p>Niets gevonden met deze filters.</p><button id="reset">Filters wissen</button></div></div>
+</main>
+<footer><p>Kaart: © OpenStreetMap-bijdragers. Looproutes: OSRM via FOSSGIS. Afstanden in de lijst zijn hemelsbreed. Routes volgen straten en paden, maar weten niet welke in de winter geruimd zijn. In sneeuw loop je langzamer dan de aangegeven tijd.</p><p>Plaatsgegevens en gebruikelijke openingstijden: Google Maps, 26 december 2026. Controleer tijden op de dag zelf. "Nu" rekent met de tijd in Japan.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),H={n:'Hosonokan',s:'Jullie hotel',t:'hotel',la:36.7019069,lo:137.8440522,p:'ChIJK8RpUP3N918RlFLCLxacxLE',d:'Startpunt van alle afstanden. Eigen onsen in het hotel.'};
+const T={hotel:['Hotel','M4 20V4h9v16M13 9h7v11M2 20h20M7 8h3M7 12h3M7 16h3'],lift:['Liften','M3 6l18-3M12 4.500v4M6 9h12v9H6zM6 13h12M12 9v9'],bar:['Après en bars','M5 8h11v12H5zM16 11h4v6h-4M5 8c0-4 11-4 11 0M9 12v5M12 12v5'],eten:['Restaurants','M6 3v7M9 3v7M3 3v5c0 3 6 3 6 0M6 11v10M17 3c-3 2-3 8 0 10v8M17 3v18'],cafe:['Cafés','M4 9h13v6c0 6-13 6-13 0zM17 10h3v5h-3M8 3v3M12 3v3'],bus:['Vervoer','M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.01M16 14h.01'],ski:['Skiverhuur','M7 3v15c0 3-3 3-3 1M13 3v15c0 3-3 3-3 1M19 3v17M17 17h4'],onsen:['Onsen','M4 13c0 9 16 9 16 0M8 14c-2-3 2-4 0-8M12 14c-2-3 2-5 0-10M16 14c-2-3 2-4 0-8'],shop:['Winkels','M5 8h14l-1 12H6zM9 8c0-6 6-6 6 0'],zorg:['Zorg','M9 3h6v6h6v6h-6v6H9v-6H3V9h6z']};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${T[k][1]}"/></svg>`,star='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg>';
+// n naam, h uren (24u, 26 = 02:00), c gesloten dagen (0=zo), x afwijkende dagen
+const P=[
+{n:'Happo Gondola Station',t:'lift',la:36.701833,lo:137.8369635,p:'ChIJufw3ftXP918RapUYAxXGDWw',h:'8-16:30',d:'Hoofdgondel van Happo-One.'},
+{n:'Happo-One Nakiyama',t:'lift',la:36.6997537,lo:137.8371116,p:'ChIJAQA05gXO918Rn9OHG5yQ0g8',h:'8-16',d:'Tweede basis, met de après-skibar onderaan de piste.'},
+{n:'Kokusai 1 Ski Lift',t:'lift',la:36.7065516,lo:137.8342098,p:'ChIJhcQL8grO918Rwhh1_cbif1M',h:'8-15:30',d:'Kleinere instap aan de noordkant.'},
+{n:'Hakuba Après by HHG',t:'bar',la:36.6997833,lo:137.839268,p:'ChIJUT0j_bPP918R9H0_pnTtbMo',h:'12-18',d:'Après-ski aan de piste bij Nakiyama, met livemuziek en dj.'},
+{n:'HAKUBAR',t:'bar',la:36.7015244,lo:137.8429296,p:'ChIJhRkO-wfO918RLeg9yaIXTLI',h:'20-26',c:[4,5],d:'Late bar met darts.'},
+{n:'与兵衛倶楽部',s:'Lokale Japanse bar',t:'bar',la:36.7015092,lo:137.8423173,p:'ChIJAxn4JgvP918RPBukDsrRnDc',d:'Klein en lokaal, goedkope drankjes en darts.'},
+{n:'Bar Refuel',t:'bar',la:36.7004618,lo:137.8412328,p:'ChIJlZZqzQfO918Rt-9f_fFrq6s',h:'12-26',d:'Après-ski en tot laat, met burgers en wings.'},
+{n:'The Clubhouse Café & Bar',t:'bar',la:36.7010995,lo:137.8429651,p:'ChIJpzOfrM3P918REdShwAa6geU',h:'7-22:30',d:'Van ontbijt tot cocktails; pasta en wagyuburger.'},
+{n:'Hakuba Taproom',t:'bar',la:36.6991447,lo:137.8453036,p:'ChIJ2SDVp9nP918Rzl-uXGlm3Mg',h:'16-22',d:'Craftbier van de tap met pubfood en burgers.'},
+{n:'Kokemomo Craft Beer Bar',t:'bar',la:36.6955766,lo:137.8469668,p:'ChIJja45IV3P918RW29psOANq6w',h:'15-23',c:[3],d:'Japanse craftbieren, pizza en gyoza.'},
+{n:'The Pub 英国調パブ',t:'bar',la:36.7077398,lo:137.8374283,p:'ChIJkb4AaeDN918R8JTNOptj-_4',h:'17-21',d:'Pub in chaletsfeer met burgers.'},
+{n:'Mocking Bird',t:'bar',la:36.6910734,lo:137.8419801,p:'ChIJ4ToP8uLR918RjDCUbLRxRkI',h:'19-24',c:[3],x:{0:'17-24'},d:'Pooltafel, in Echoland. Binnen wordt gerookt.'},
+{n:'The Rabbit Hole',t:'bar',la:36.7117656,lo:137.8311838,p:'ChIJb2ElE9nN918RO3Uc1N_Z3fo',h:'7-21:30',d:'Burgers, livemuziek en pool, in Wadano.'},
+{n:'Ohyokkuri',t:'eten',la:36.7016026,lo:137.8433472,p:'ChIJ4073-QfO918RfDtswHEkAoA',h:'12-14,17:30-21',c:[4,5],d:'Japans, bekend om de lokale stoofsoep. Ook kip teriyaki en varkensvlees.'},
+{n:'Izakaya Cakuichi',t:'eten',la:36.7006291,lo:137.8410411,p:'ChIJu9_RLQbO918RLn7AwxK6Vo0',h:'18-22',c:[2],d:'Izakaya met ca. 12 plaatsen. Alleen met reservering; laat het hotel bellen.'},
+{n:'Unjaune',t:'eten',la:36.7002508,lo:137.8407097,p:'ChIJ3X45BgnO918RyVhP2Bv6TNw',h:'11-21',d:'Burgers en bier, skirek buiten.'},
+{n:'NEO和食堂 一成',s:'Verfijnd Japans',t:'eten',la:36.7000233,lo:137.8428399,p:'ChIJwVTQHQ7P918RRw8x-5ISZzk',f:1,d:'Ca. 10 plaatsen, reserveren. Menu bevat sashimi.'},
+{n:'Tori Co.',t:'eten',la:36.6960319,lo:137.8432249,p:'ChIJK9HJ_aHN918RlV8mLqHlMwU',h:'17:30-20:30',c:[3],d:'Yakitori en wagyu van de grill.'},
+{n:'Yakiniku Gyu Zanmai',t:'eten',la:36.6989307,lo:137.8548181,p:'ChIJObghLXHN918R5JLXbQhRzdI',h:'15-22',d:'Rundvlees van de tafelgrill. Reserveer 1 à 2 dagen vooruit.'},
+{n:'Sobasyubou ZEN',t:'eten',la:36.6949027,lo:137.8478888,p:'ChIJP4TAGv7R918RLmxMJZec1uk',h:'11-14,17:30-20',c:[2,3],d:'Soba en tempura. Ook vegetarische soba zonder visbouillon mogelijk; vraag ernaar.'},
+{n:'Hummingbird',t:'eten',la:36.707048,lo:137.8390316,p:'ChIJUyxy_eDN918RyafigqlE9Iw',h:'18-22',c:[3,6],d:'Huiselijk, 6 tafels: gember-varken, gehaktbrood, yakiniku.'},
+{n:'Nonjae',t:'eten',la:36.6928748,lo:137.8482366,p:'ChIJa5zbSvzR918Rladmr08uchI',h:'12-21',d:'Lamsvlees van de grill (jingisukan) en soba.'},
+{n:'ラーメン宝来軒',s:'Ramen in Echoland',t:'eten',la:36.6910813,lo:137.8430863,p:'ChIJa6aqChXR918R_QHY5uZmaUA',h:'11:30-23',d:'Kleine ramenbar.'},
+{n:'Izakaya Hie',t:'eten',la:36.6911052,lo:137.8421072,p:'ChIJiVTu8eLR918RtiQfNGVBWb4',h:'17:30-22',f:1,d:'Veel sushi en sashimi, maar ook kipspiesen en wagyu.'},
+{n:'hybrid',t:'eten',la:36.712305,lo:137.831015,p:'ChIJU6R-VC3N918RdrO1TYIVMvk',h:'17-20:30',d:'Japans-Italiaans, prijzig, reserveren. Geef dieetwensen vooraf door.'},
+{n:'Head cafe',t:'cafe',la:36.7007016,lo:137.8393556,p:'ChIJv02-mwjO918RLTUWQdEWnTE',h:'8-17',c:[4],d:'Ontbijt en lunch vlak bij de piste.'},
+{n:"What's Good Cafe",t:'cafe',la:36.6981389,lo:137.8415216,p:'ChIJlVjTekrP918RKBRME0vOkOY',h:'7-15',c:[3,4],d:'Pannenkoeken en stevig ontbijt.'},
+{n:'Sounds Like Café',t:'cafe',la:36.690753,lo:137.8415744,p:'ChIJVUiaFgLO918RYteRZIWoaUo',h:'8:30-16',c:[0,6],d:'Brunch, burgers en taart in Echoland.'},
+{n:'Happo Bus Terminal',t:'bus',la:36.701586,lo:137.8457306,p:'ChIJhda7bf3N918Ra1-RQSZAbXY',h:'8-16:30',d:'Bussen naar Nagano, Tokio en andere skigebieden. De tijden gelden voor de infobalie. Met lockers.'},
+{n:'Hakuba Station',t:'bus',la:36.6957347,lo:137.8635273,p:'ChIJuZRhiAPS918RpJ-tRh6RNwA',d:'Treinstation. Neem bus of taxi.'},
+{n:'Woody Rental Happo',t:'ski',la:36.7019664,lo:137.8436749,p:'ChIJ28QwbAjO918ReB6_sY4nHzw',h:'7-18',d:'Praktisch naast het hotel. Ook slijpen en waxen.'},
+{n:'Hakuba Mountain Lounge',t:'ski',la:36.7015888,lo:137.8453779,p:'ChIJyWDJbv3N918RnhXvMTQa7co',h:'7-18',d:'Verhuur tegenover de busterminal.'},
+{n:'Rhythm Happo',t:'ski',la:36.7009843,lo:137.8424638,p:'ChIJWZIqlazP918RSKtzpTTi0KM',h:'8-20',d:'Premium materiaal en voetscan. Boek online.'},
+{n:'Central Snowsports Happo',t:'ski',la:36.7012923,lo:137.8384319,p:'ChIJWa9M4wjO918RPTbNFijFUQk',h:'8-20',d:'Verhuur vlak bij de gondel.'},
+{n:'Hakuba Happo Onsen',t:'onsen',la:36.7007644,lo:137.8459995,p:'ChIJ62jMcv3N918RI5_dvBajlIk',h:'10-21',d:'Binnen- en buitenbad. Druk direct na liftsluiting.'},
+{n:'Satonoyu',t:'onsen',la:36.7003051,lo:137.8424016,p:'ChIJaf26tgfO918RCB5lgeLjSWs',h:'13-20',c:[3],d:'Klein en eenvoudig. Alleen contant.'},
+{n:'Mimizuku Onsen',t:'onsen',la:36.697388,lo:137.855595,p:'ChIJaZU2ZwDS918R07Ep2HwCtxA',h:'10-21',d:'Binnen- en buitenbad.'},
+{n:'Lawson Happo',t:'shop',la:36.7008609,lo:137.8468377,p:'ChIJ1ckdmv3N918R6u-UfqB67vk',h:'0-24',d:'Dichtstbijzijnde gemakswinkel, met geldautomaat (pinnen).'},
+{n:'A-COOP Hakuba',t:'shop',la:36.697813,lo:137.861042,p:'ChIJN9FDzwbS918Rtj2n0XSqriE',h:'9:30-19:30',x:{0:'9-19:30'},d:'Supermarkt met verse producten.'},
+{n:'Delicia Hakuba',t:'shop',la:36.7013298,lo:137.8651935,p:'ChIJ031BRwjS918ROERuWQFr7Ek',h:'9-21',d:'Supermarkt met een apotheek in de winkel.'},
+{n:'The Big Hakuba',t:'shop',la:36.6864975,lo:137.8565645,p:'ChIJS2LVlPHR918RxDdR2AaiU2M',h:'9-22',d:'Grote, goedkope supermarkt. Ook skihandschoenen en een 100-yenhoek.'},
+{n:'Hakuba International Clinic',t:'zorg',la:36.6942496,lo:137.8457973,p:'ChIJwaqCSGTP918RA8vewrQvQHY',h:'10-16:30',tel:'+81 261-85-2264',d:'Engelssprekende arts. Duur, dus houd je reisverzekering bij de hand.'},
+{n:'Kurita Clinic',t:'zorg',la:36.6958359,lo:137.860417,p:'ChIJgaRijwLS918RjdrKYI1pAcI',h:'14-17',c:[0],x:{1:'8:30-11:30,15-17',4:'15-17',5:'15:30-17',6:'8:30-11:30'},tel:'+81 261-72-2428',d:'Arts met röntgen. Alleen contant.'},
+{n:'Ohta Pharmacy',t:'zorg',la:36.6947518,lo:137.8621507,p:'ChIJtYF6rwPS918R_A2ZHf6S4fE',h:'9-19',c:[0],tel:'+81 261-72-5593',d:'Engelssprekende apotheek bij het station.'}];
+const D=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
+const xy=p=>{p.x=(p.lo-H.lo)*111320*Math.cos(H.la*Math.PI/180);p.y=(H.la-p.la)*111000;p.m=Math.hypot(p.x,p.y)};
+[H,...P].forEach(xy);P.sort((a,b)=>a.m-b.m);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dist=m=>m<950?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km',walk=m=>Math.max(1,Math.round(m*1.3/70));
+const num=s=>{const[a,b]=s.split(':');return +a*60+(+b||0)},clock=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const slots=(p,d)=>!p.h?null:p.c&&p.c.includes(d)?[]:((p.x&&p.x[d])||p.h).split(',').map(s=>s.split('-').map(num));
+const isOpen=(p,d,m)=>!p.h?null:slots(p,d).some(([a,b])=>m>=a&&m<b)||slots(p,(d+6)%7).some(([a,b])=>b>1440&&m+1440<b);
+const hrs=(p,d)=>{const s=slots(p,d);return !s?'Onbekend':!s.length?'Gesloten':s.map(([a,b])=>b-a===1440?'24 uur':clock(a)+'–'+clock(b)).join(' en ')};
+const nowJ=()=>{const o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>o[x.type]=x.value);return[['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),+o.hour*60+ +o.minute]};
+for(let i=14;i<=51;i++)$('hour').add(new Option(clock(i*30),i*30));
+let fav=[];try{fav=JSON.parse(localStorage.getItem('hakuba-fav')||'[]')}catch{}
+let R=[],from='hotel',back=false,me=null,line=null,marks={},seq=0;
+let S={t:'',q:'',when:'',day:'1',hour:'1140',sel:H.p},shown=P;
+const at=()=>S.when==='plan'?(+S.hour>=1440?[(+S.day+1)%7,+S.hour-1440]:[+S.day,+S.hour]):nowJ();
+const stat=p=>{const o=isOpen(p,...at()),pl=S.when==='plan';return o===null?['meta','Tijden onbekend']:o?['open',pl?'Dan open':'Nu open']:['shut',pl?'Dan dicht':'Nu dicht']};
+const chips=()=>{$('chips').innerHTML=[['','Alles',''],['fav','Bewaard',star],...Object.keys(T).slice(1).map(k=>[k,T[k][0],ic(k)])].map(([k,n,i])=>`<button data-t="${k}" aria-pressed="${S.t===k}">${i}${n}</button>`).join('')};
+const maps=p=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' Hakuba')}&query_place_id=${p.p}`;
+const card=()=>{const p=P.find(a=>a.p===S.sel)||H,h=p===H,[c,t]=h?['','']:stat(p),d=at()[0];
+$('card').innerHTML=`<h2>${esc(p.n)}</h2><p class="meta">${h?p.s:esc(p.s||T[p.t][0])+' · '+dist(p.m)+' · ca. '+walk(p.m)+' min lopen'}</p>${h?'':`<p><span class="${c}">${t}</span>${p.h?' · '+D[d].toLowerCase()+' '+hrs(p,d).toLowerCase():''}</p>`}<p>${esc(p.d)}</p>${p.f?'<p><strong>Vooral vis op de kaart.</strong></p>':''}${p.tel?`<p>Telefoon: <a href="tel:${p.tel.replace(/[ -]/g,'')}" style="color:inherit">${p.tel}</a></p>`:''}<div class="act">${h?'':`<button class="go" data-r="${p.p}">Route hierheen</button><button data-a="${p.p}">${R.includes(p.p)?'Uit route':'Voeg stop toe'}</button>`}<a href="${maps(p)}" target="_blank" rel="noopener">Google Maps</a>${h?'':`<button data-f="${p.p}" class="${fav.includes(p.p)?'on':''}">${star}${fav.includes(p.p)?'Bewaard':'Bewaar'}</button>`}</div>${p.h?`<details id="hrs"><summary>Tijden per dag</summary>${[1,2,3,4,5,6,0].map(i=>`<div><span>${D[i]}</span><span>${hrs(p,i)}</span></div>`).join('')}</details>`:''}`};
+const list=()=>{const q=S.q.trim().toLowerCase();
+shown=P.filter(p=>(!S.t||(S.t==='fav'?fav.includes(p.p):p.t===S.t))&&(!q||[p.n,p.s,p.d,T[p.t][0]].join(' ').toLowerCase().includes(q))&&(!S.when||isOpen(p,...at())));
+$('count').textContent=shown.length+(shown.length===1?' plek':' plekken')+', dichtstbij eerst';
+$('empty').hidden=!!shown.length;
+$('list').innerHTML=shown.map(p=>{const[c,t]=stat(p),f=fav.includes(p.p);return`<li><button class="row" data-p="${p.p}">${ic(p.t)}<span><strong>${esc(p.n)}</strong><small class="${c}">${t}</small></span><span>${dist(p.m)}</span></button><button class="star ${f?'on':''}" data-f="${p.p}" aria-pressed="${f}" aria-label="${esc(p.n)} bewaren">${star}</button></li>`}).join('');
+draw()};
+const map=L.map('map',{zoomControl:false,minZoom:12,maxZoom:19}).setView([36.7012,137.8415],15);
+map.attributionControl.setPrefix(false);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+L.control.zoom({position:'topright',zoomInTitle:'Inzoomen',zoomOutTitle:'Uitzoomen'}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+const Btn=L.Control.extend({options:{position:'topright'},onAdd(){const d=L.DomUtil.create('div','leaflet-bar');d.innerHTML='<button id="home" aria-label="Naar het hotel"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button><button id="loc" aria-label="Mijn locatie"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>';L.DomEvent.disableClickPropagation(d);return d}});new Btn().addTo(map);
+const lab=()=>$('map').classList.toggle('lab',map.getZoom()>=17);map.on('zoomend',lab);
+const draw=()=>{for(const k in marks)marks[k].remove();marks={};
+const vis=[H,...shown,...P.filter(p=>!shown.includes(p)&&(R.includes(p.p)||p.p===S.sel))];
+for(const p of vis){const n=R.indexOf(p.p),s=p.p===S.sel;
+marks[p.p]=L.marker([p.la,p.lo],{title:p.n,alt:p.n,zIndexOffset:s?1000:p===H?800:n>=0?600:0,icon:L.divIcon({className:'pin '+(p===H?'hotel ':isOpen(p,...at())===false?'closed ':'')+(s?'sel':''),iconSize:[34,34],html:`<span>${ic(p.t)}</span><b>${esc(p.n)}</b>${n>=0?`<em>${n+1}</em>`:''}`})}).on('click',()=>pick(p.p)).addTo(map)}};
+const home=()=>map.setView([36.7012,137.8415],15);
+const fit=()=>map.fitBounds([H,...shown].map(p=>[p.la,p.lo]),{padding:[45,45],maxZoom:17});
+const time=s=>{const m=Math.max(1,Math.round(s/60));return m<60?m+' min':Math.floor(m/60)+' u '+m%60+' min'};
+const setMsg=t=>$('sum').textContent=t;
+const plan=async()=>{const id=++seq;$('route').hidden=!R.length;if(line){line.remove();line=null}
+if(!R.length)return;
+const stops=R.map(i=>P.find(p=>p.p===i)),rows=legs=>{$('stops').innerHTML=stops.map((p,i)=>`<li><b>${i+1}</b><span>${esc(p.n)}<small>${legs?dist(legs[i].distance)+', '+time(legs[i].duration):''}</small></span><div>${i?`<button data-up="${i}" aria-label="${esc(p.n)} eerder"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>`:''}<button data-del="${i}" aria-label="${esc(p.n)} uit route"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></li>`).join('')};
+rows();
+if(from==='me'&&!me){setMsg('Je locatie wordt opgezocht…');locate();return}
+const o=from==='me'?me:H,all=[o,...stops,...(back?[H]:[])],c=p=>p.la+','+p.lo,mid=all.slice(1,-1);
+$('gm').href='https://www.google.com/maps/dir/?api=1&travelmode=walking'+(from==='me'?'':'&origin='+c(o))+'&destination='+c(all[all.length-1])+(mid.length?'&waypoints='+encodeURIComponent(mid.map(c).join('|')):'');
+if(o!==H&&L.latLng(o.la,o.lo).distanceTo([H.la,H.lo])>30000){setMsg('Je bent nu te ver van Hakuba voor een looproute. Kies het hotel als start.');return}
+setMsg('Route wordt berekend…');
+try{const res=await fetch('https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+all.map(p=>p.lo.toFixed(6)+','+p.la.toFixed(6)).join(';')+'?overview=full&geometries=geojson');
+const j=await res.json();if(id!==seq)return;if(j.code!=='Ok')throw 0;const q=j.routes[0];
+line=L.layerGroup([L.geoJSON(q.geometry,{style:{color:'#fff',weight:10,opacity:.9}}),L.geoJSON(q.geometry,{style:{color:'#ff4a2b',weight:5}})]).addTo(map);
+rows(q.legs);setMsg('Totaal '+dist(q.distance)+', ca. '+time(q.duration)+' lopen'+(back?', inclusief terugweg':''));
+map.fitBounds(L.geoJSON(q.geometry).getBounds(),{padding:[45,45],maxZoom:17})}
+catch{if(id===seq)setMsg('De route kon niet worden berekend. Probeer het opnieuw of open hem in Google Maps.')}};
+let mk=null,watch=null;const locate=go=>{if(!navigator.geolocation){setMsg('Deze browser geeft geen locatie door.');return}
+if(watch!==null){if(me&&go)map.setView([me.la,me.lo],16);return}
+watch=navigator.geolocation.watchPosition(g=>{const first=!me;me={la:g.coords.latitude,lo:g.coords.longitude};if(!mk)mk=L.marker([me.la,me.lo],{icon:L.divIcon({className:'me',iconSize:[18,18]}),title:'Jij',interactive:false}).addTo(map);else mk.setLatLng([me.la,me.lo]);if(first){if(go)map.setView([me.la,me.lo],16);if(from==='me')plan()}},()=>{navigator.geolocation.clearWatch(watch);watch=null;if(R.length)setMsg('Geen toegang tot je locatie. Sta die toe in je browser of start vanaf het hotel.');else alert('Geen toegang tot je locatie. Sta die toe in je browser.')},{enableHighAccuracy:true,timeout:15000})};
+const upd=()=>{card();draw();plan();try{localStorage.setItem('hakuba-route',JSON.stringify(R))}catch{}};
+const pick=(id,go)=>{S.sel=id;const p=P.find(a=>a.p===id)||H;if(go){map.setView([p.la,p.lo],Math.max(map.getZoom(),16));$('map').scrollIntoView({block:'nearest'})}card();draw();$('side').scrollTop=0};
+const all=()=>{chips();card();list()};
+const star2=id=>{fav=fav.includes(id)?fav.filter(a=>a!==id):[...fav,id];try{localStorage.setItem('hakuba-fav',JSON.stringify(fav))}catch{}card();list()};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.t=b.dataset.t;for(const c of $('chips').children)c.setAttribute('aria-pressed',c===b);list();S.t&&shown.length?fit():home()};
+$('q').oninput=e=>{S.q=e.target.value;list();if(S.q&&shown.length)fit()};
+for(const k of['when','day','hour'])$(k).onchange=e=>{S[k]=e.target.value;$('plan').hidden=S.when!=='plan';card();list()};
+$('list').onclick=$('card').onclick=e=>{const b=e.target.closest('[data-p],[data-f],[data-r],[data-a]');if(!b)return;const x=b.dataset;if(x.r){R=[x.r];upd();$('map').scrollIntoView({block:'nearest'});return}if(x.a){R=R.includes(x.a)?R.filter(i=>i!==x.a):[...R,x.a];upd();return}b.dataset.f?star2(b.dataset.f):pick(b.dataset.p,1)};
+$('reset').onclick=()=>{S={...S,t:'',q:'',when:''};$('q').value='';$('when').value='';$('plan').hidden=true;all();home()};
+$('home').onclick=home;$('loc').onclick=()=>locate(1);
+$('from').onchange=e=>{from=e.target.value;plan()};$('back').onchange=e=>{back=e.target.checked;plan()};$('clear').onclick=()=>{R=[];upd()};
+$('stops').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{up,del}=b.dataset;if(up)[R[up-1],R[up]]=[R[up],R[up-1]];else R.splice(+del,1);upd()};
+const start=d=>{if(d&&d.S)S={...S,...d.S};for(const k of['q','when','day','hour'])$(k).value=S[k];$('plan').hidden=S.when!=='plan';all();home()};
+try{R=JSON.parse(localStorage.getItem('hakuba-route')||'[]').filter(i=>P.some(p=>p.p===i))}catch{}
+start();lab();if(R.length)plan();
+const ro=new ResizeObserver(()=>map.invalidateSize());ro.observe($('map'));
+setInterval(()=>{if(S.when!=='plan'&&!$('hrs')?.open){card();list()}},60000);
+}
+</script></body></html>
