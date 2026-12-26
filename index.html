@@ -25,7 +25,7 @@ header .w{position:relative;padding-block:calc(16px + env(safe-area-inset-top,0p
 #ridge{position:absolute;inset:auto 0 0;width:100%;height:150px;overflow:visible}
 header::after{content:"";position:absolute;inset:auto 0 -1px;height:26px;background:linear-gradient(light-dark(#fffdf7,#dfe6ee),light-dark(#ece5d6,#0f192c));clip-path:polygon(0 12px,100% 0,100% 100%,0 100%)}
 #tk{font-size:15px;text-shadow:0 1px 4px #0c1933}#tk b{font:800 24px/1 var(--mincho);margin-right:4px}
-h1{font-size:34px;text-shadow:0 2px 0 #0c1933,0 5px 12px rgb(6 14 34/.65);padding-right:80px}
+h1{font-size:30px;text-shadow:0 2px 0 #0c1933,0 5px 12px rgb(6 14 34/.65);padding-right:80px}
 #kan{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:16px;font:800 21px/1.15 var(--mincho);letter-spacing:.08em;color:#fff9ee;padding:8px 10px;border-radius:3px;background:linear-gradient(#cf412d,#a92a1a);box-shadow:0 0 0 2px #a92a1a,0 0 0 3px #f3d9c9,0 5px 0 2px #6f170c,0 12px 14px rgb(6 14 34/.5)}
 #nav{position:fixed;inset:auto 0 0;z-index:20;display:flex;justify-content:center;gap:4px;padding:11px 8px calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(#22396a,#14264a);box-shadow:0 3px 0 #b93220 inset,0 -6px 18px rgb(6 14 34/.45)}
 #nav a{flex:0 1 150px;display:grid;justify-items:center;gap:2px;padding:7px 2px 6px;border-radius:4px;font-size:13px;font-weight:600;color:#c3cde0;text-decoration:none;position:relative}
@@ -45,7 +45,7 @@ section h2[data-k]{display:flex;align-items:center;gap:12px}section h2[data-k]::
 #chips button,.rc button{flex:none;min-height:44px;display:flex;align-items:center;gap:7px;padding:0 13px;border:0;border-radius:4px;font-weight:600;font-size:15px;background:linear-gradient(var(--card),var(--card2));box-shadow:0 0 0 1px var(--rim),0 4px 0 var(--edge)}
 #chips button[aria-pressed=true],.rc button[aria-pressed=true]{background:var(--tint);box-shadow:var(--in);transform:translateY(3px)}
 #frame{position:relative;border:5px solid var(--card);border-radius:4px;box-shadow:var(--up);margin-bottom:26px}
-#map{height:56vh;height:56svh;min-height:360px;background:light-dark(#dfe3e3,#14233f);font:inherit}
+#map{height:calc(100vh - 402px);height:calc(100svh - 402px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:300px;background:light-dark(#dfe3e3,#14233f);font:inherit}
 .seg{position:absolute;left:10px;top:10px;z-index:3;display:flex;gap:8px}
 .maplibregl-ctrl-group{border-radius:4px!important;background:#fbf7ee!important;box-shadow:0 0 0 1px #24375d,0 4px 0 #24375d!important}
 .maplibregl-ctrl-group button{width:42px!important;height:42px!important;display:grid;place-items:center;color:#17233d}
@@ -66,6 +66,8 @@ section h2[data-k]{display:flex;align-items:center;gap:12px}section h2[data-k]::
 .act :is(a,button):active{transform:translateY(3px)}.act button:disabled{opacity:.6}
 .on svg{fill:#d63d2a;stroke:#9c2215}
 #hrs summary{min-height:44px;font-weight:600;cursor:pointer;padding-top:12px}.maplibregl-ctrl-attrib{font-size:12px;color:#17233d}.maplibregl-ctrl-attrib a{color:#17233d}#hrs div{display:grid;grid-template-columns:7em 1fr;padding:4px 0;border-top:1px solid var(--line)}
+#peek{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;min-height:58px;padding:7px 12px;border:0;text-align:left;background:linear-gradient(var(--card),var(--card2))}#peek strong{display:block;font:800 18px/1.25 var(--mincho);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#peek small{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#peek svg{color:var(--red)}#card{scroll-margin-top:12px}
+.pin i.n{position:absolute;right:-5px;bottom:-1px;min-width:22px;border-radius:3px;background:#f2cf7a;color:#17233d;font:800 13px/20px system-ui;text-align:center;box-shadow:0 0 0 1px #17233d}.pin.flip b{left:auto;right:46px}
 #rbar{display:flex;align-items:center;gap:12px;justify-content:space-between;color:inherit;text-decoration:none;font-weight:600;padding:13px 16px}#rbar svg{color:var(--red)}
 .tools{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 input:not([type=checkbox]),select{height:46px;width:100%;border:0;border-radius:4px;padding:0 12px;font-size:16px;background:light-dark(#fffdf7,#0c1526);box-shadow:var(--in)}select{font-weight:600}
@@ -82,12 +84,12 @@ input:not([type=checkbox]),select{height:46px;width:100%;border:0;border-radius:
 #pb{height:14px;margin-top:16px;border-radius:3px;box-shadow:var(--in);background:var(--tint);overflow:hidden}#pb i{display:block;height:100%;width:0;background:linear-gradient(#e5563f,#a92a1a)}
 section>p+p{margin-top:10px}.kl{font-size:14px;color:var(--soft)}
 #inst{display:flex;gap:14px;align-items:center}#inst img{width:52px;height:52px;border-radius:10px;flex:none}
-@media(min-width:760px){#map{height:62vh}#list{grid-template-columns:1fr 1fr}}
+@media(min-width:760px){#list{grid-template-columns:1fr 1fr}}
 </style>
 <main class="w">
 <div data-tab="kaart plekken"><div id="chips" role="group" aria-label="Type"></div></div>
 <div data-tab="kaart">
-<div id="frame"><div id="map" aria-label="Kaart van Hakuba"></div><div class="seg rc" role="group" aria-label="Weergave"><button id="d2">2D</button><button id="d3">3D</button></div></div>
+<div id="frame"><div id="map" aria-label="Kaart van Hakuba"></div><button id="peek" aria-label="Meer over deze plek"></button><div class="seg rc" role="group" aria-label="Weergave"><button id="d2">2D</button><button id="d3">3D</button></div></div>
 <a id="rbar" href="#route" hidden style="background:linear-gradient(160deg,var(--card),var(--card2));border-radius:4px;box-shadow:var(--up);margin-bottom:24px"><span id="rs"></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
 <section id="card" aria-live="polite"></section>
 </div>
@@ -239,24 +241,24 @@ const style=()=>{const n=night.matches,q=(a,b)=>n?b:a,Z=(...a)=>['interpolate',[
  const cls=(...c)=>['match',['get','class'],c,true,false];
  return{version:8,glyphs:OFM+'fonts/{fontstack}/{range}.pbf',sky:{'sky-color':q('#3a719f','#0e1935'),'horizon-color':q('#f0c9a6','#5d5a83'),'fog-color':q('#e8dfcd','#1a2b50'),'fog-ground-blend':.75,'horizon-fog-blend':.6,'sky-horizon-blend':.8},
  sources:{v:{type:'vector',url:OFM+'planet'},dem:{type:'raster-dem',tiles:[DEM+'{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13},hill:{type:'raster-dem',tiles:[DEM+'{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13},route:{type:'geojson',data:geo||{type:'FeatureCollection',features:[]}}},
- layers:[{id:'bg',type:'background',paint:{'background-color':q('#f6f2e8','#1b2b4b')}},
- {id:'wood',type:'fill',source:'v','source-layer':'landcover',filter:cls('wood'),paint:{'fill-color':q('#b9c6b6','#16302f'),'fill-opacity':.85}},
- {id:'grass',type:'fill',source:'v','source-layer':'landcover',filter:cls('grass','farmland'),paint:{'fill-color':q('#e9e8d8','#20344f')}},
- {id:'shade',type:'hillshade',source:'hill',paint:{'hillshade-shadow-color':q('#274a7a','#050a18'),'hillshade-highlight-color':q('#fffdf7','#7f97c4'),'hillshade-accent-color':q('#7389ab','#0c1933'),'hillshade-exaggeration':.55}},
- {id:'water',type:'fill',source:'v','source-layer':'water',paint:{'fill-color':q('#7d9cc0','#2c4f80')}},
- {id:'stream',type:'line',source:'v','source-layer':'waterway',paint:{'line-color':q('#7d9cc0','#3a5c8c'),'line-width':Z(11,1,16,5)}},
+ layers:[{id:'bg',type:'background',paint:{'background-color':q('#f6f2e8','#33476e')}},
+ {id:'wood',type:'fill',source:'v','source-layer':'landcover',filter:cls('wood'),paint:{'fill-color':q('#b9c6b6','#2a5550'),'fill-opacity':.85}},
+ {id:'grass',type:'fill',source:'v','source-layer':'landcover',filter:cls('grass','farmland'),paint:{'fill-color':q('#e9e8d8','#3a5273')}},
+ {id:'shade',type:'hillshade',source:'hill',paint:{'hillshade-shadow-color':q('#274a7a','#0f1a33'),'hillshade-highlight-color':q('#fffdf7','#b9cbea'),'hillshade-accent-color':q('#7389ab','#22345a'),'hillshade-exaggeration':.55}},
+ {id:'water',type:'fill',source:'v','source-layer':'water',paint:{'fill-color':q('#7d9cc0','#5f8fc9')}},
+ {id:'stream',type:'line',source:'v','source-layer':'waterway',paint:{'line-color':q('#7d9cc0','#5f8fc9'),'line-width':Z(11,1,16,5)}},
  {id:'path',type:'line',source:'v','source-layer':'transportation',minzoom:13,filter:cls('path'),paint:{'line-color':q('#8c7a5c','#9fb0d0'),'line-width':1.4,'line-dasharray':[2,2]}},
  {id:'case',type:'line',source:'v','source-layer':'transportation',filter:cls('motorway','trunk','primary','secondary','tertiary','minor','service','track'),layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':q('#a89a7d','#0c1526'),'line-width':Z(11,['*',road,.35],14,['*',road,.85],17,['*',road,3.6])}},
- {id:'road',type:'line',source:'v','source-layer':'transportation',filter:cls('motorway','trunk','primary','secondary','tertiary','minor','service','track'),layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['match',['get','class'],['motorway','trunk','primary'],q('#f2cf7a','#a07a2c'),q('#fffdf7','#5b7096')],'line-width':Z(11,['*',road,.2],14,['*',road,.6],17,['*',road,3])}},
+ {id:'road',type:'line',source:'v','source-layer':'transportation',filter:cls('motorway','trunk','primary','secondary','tertiary','minor','service','track'),layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['match',['get','class'],['motorway','trunk','primary'],q('#f2cf7a','#dcae4c'),q('#fffdf7','#a9b8d6')],'line-width':Z(11,['*',road,.2],14,['*',road,.6],17,['*',road,3])}},
  {id:'rail',type:'line',source:'v','source-layer':'transportation',filter:cls('rail'),paint:{'line-color':q('#17233d','#b9bfcc'),'line-width':2,'line-dasharray':[4,2]}},
  {id:'lift',type:'line',source:'v','source-layer':'transportation',filter:cls('aerialway'),paint:{'line-color':q('#17233d','#f3ecdd'),'line-width':Z(12,1,16,2.5)}},
  {id:'lift2',type:'line',source:'v','source-layer':'transportation',filter:cls('aerialway'),paint:{'line-color':q('#17233d','#f3ecdd'),'line-width':Z(12,3,16,8),'line-dasharray':[.25,3]}},
  {id:'r1',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fbf7ee','line-width':10}},
  {id:'r2',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#cf412d','line-width':5.5}},
- {id:'house',type:'fill-extrusion',source:'v','source-layer':'building',minzoom:13.500,paint:{'fill-extrusion-color':q('#d9c7a6','#40557f'),'fill-extrusion-height':['coalesce',['get','render_height'],5],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.92}},
+ {id:'house',type:'fill-extrusion',source:'v','source-layer':'building',minzoom:13.500,paint:{'fill-extrusion-color':q('#d9c7a6','#8496bd'),'fill-extrusion-height':['coalesce',['get','render_height'],5],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.92}},
  tx('street','transportation_name',cls('motorway','trunk','primary','secondary','tertiary','minor'),12,{'symbol-placement':'line','text-font':['Noto Sans Regular']}),
  tx('peak','mountain_peak',null,13,{'text-field':['concat','▲ ',name,['case',['has','ele'],['concat','\n',['to-string',['get','ele']],' m'],'']]}),
- tx('town','place',cls('town','village','suburb','hamlet','neighbourhood','quarter'),14)]}};
+ {...tx('hamlet','place',cls('suburb','hamlet','neighbourhood','quarter'),12),minzoom:14.5},tx('town','place',cls('town','village'),15)]}};
 let map=null;
 const MAIN=[137.8405,36.7008],cam=()=>threeD?{center:MAIN,zoom:14.5,pitch:62,bearing:-78}:{center:[137.8408,36.7012],zoom:14.1,pitch:0,bearing:0};
 const terrain=()=>map.setTerrain(threeD?{source:'dem',exaggeration:1.25}:null);
@@ -264,10 +266,10 @@ const mode=(v,mv=true)=>{threeD=v;put('hakuba-3d',v);$('d2').setAttribute('aria-
 const boot=()=>{if(!window.maplibregl){$('map').innerHTML='<p style="padding:70px 18px">De kaart kon niet laden. Open de app een keer met internet.</p>';return}
  maplibregl.addProtocol('kaart',async(p,ac)=>{const r=await grab('https://'+p.url.slice(8),ac&&ac.signal);return{data:p.type==='json'?await r.json():await r.arrayBuffer()}});
  try{map=new maplibregl.Map({container:'map',style:style(),...cam(),minZoom:11.5,maxZoom:19,maxPitch:75,maxBounds:[[137.62,36.52],[138.05,36.88]],attributionControl:{compact:true},transformRequest:u=>/^https:\/\/(tiles\.openfreemap\.org|s3\.amazonaws\.com)\//.test(u)?{url:'kaart://'+u.slice(8)}:{url:u}})}catch(e){map=null;$('map').innerHTML='<p style="padding:70px 18px">Dit toestel kan de 3D-kaart niet tonen. De lijst en routes werken wel.</p><p style="padding:0 18px;font-size:13px;overflow-wrap:anywhere">'+esc(String(e&&e.message||e)).slice(0,200)+'</p>';return}
- map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+ map.addControl(new maplibregl.NavigationControl({visualizePitch:true,showZoom:!matchMedia('(pointer:coarse)').matches}),'top-right');
  map.addControl({onAdd(){const d=this.d=document.createElement('div');d.className='maplibregl-ctrl maplibregl-ctrl-group';d.innerHTML='<button id="home" aria-label="Naar het hotel"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button><button id="loc" aria-label="Mijn locatie"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>';return d},onRemove(){this.d.remove()}},'top-right');
  map.on('style.load',terrain);map.on('error',e=>console.warn(e.error&&e.error.message));
- const lab=()=>$('map').classList.toggle('lab',map.getZoom()>=17);map.on('zoom',lab);lab();
+ const lab=()=>$('map').classList.toggle('lab',map.getZoom()>=17);map.on('zoom',lab);lab();map.on('move',later);map.on('idle',group);
  night.addEventListener('change',()=>map.setStyle(style()));
  $('home').onclick=home;$('loc').onclick=()=>locate(1);new ResizeObserver(()=>map.resize()).observe($('map'))};
 const home=()=>map&&map.flyTo({...cam(),duration:900});
@@ -275,12 +277,19 @@ const box=c=>{const b=new maplibregl.LngLatBounds();c.forEach(x=>b.extend(x));re
 const fitTo=c=>map&&map.fitBounds(box(c),{padding:{top:70,bottom:45,left:45,right:70},maxZoom:16,pitch:threeD?50:0,bearing:map.getBearing(),duration:900});
 const fit=()=>fitTo([H,...shown].map(p=>[p.lo,p.la]));
 const draw=()=>{if(!map)return;for(const k in marks)marks[k].remove();marks={};
- for(const p of[H,...shown,...P.filter(p=>!shown.includes(p)&&(R.includes(p.p)||p.p===S.sel))]){const n=R.indexOf(p.p),e=document.createElement('button');e.className='pin '+(p===H?'hotel ':isOpen(p,...at())===false?'closed ':'')+(p.p===S.sel?'sel':'');e.setAttribute('aria-label',p.n);e.innerHTML=`<span>${ic(p.t)}</span><b>${esc(p.n)}</b>${n>=0?`<em>${n+1}</em>`:''}`;e.onclick=x=>{x.stopPropagation();pick(p.p)};
- marks[p.p]=new maplibregl.Marker({element:e,opacityWhenCovered:'.35'}).setLngLat([p.lo,p.la]).addTo(map)}};
+ for(const p of[H,...shown,...P.filter(p=>!shown.includes(p)&&(R.includes(p.p)||p.p===S.sel))]){const n=R.indexOf(p.p),e=document.createElement('button');e.className='pin '+(p===H?'hotel ':isOpen(p,...at())===false?'closed ':'')+(p.p===S.sel?'sel':'');e.setAttribute('aria-label',p.n);e.innerHTML=`<span>${ic(p.t)}</span><b>${esc(p.n)}</b>${n>=0?`<em>${n+1}</em>`:''}`;e.onclick=x=>{x.stopPropagation();if(e.grp&&map.getZoom()<17.5)map.easeTo({center:mid(e.grp),zoom:Math.min(18,map.getZoom()+1.6),duration:700});else pick(p.p)};
+ marks[p.p]=new maplibregl.Marker({element:e,opacityWhenCovered:'.35'}).setLngLat([p.lo,p.la]).addTo(map)}group()};
+const mid=g=>[g.reduce((a,p)=>a+p.lo,0)/g.length,g.reduce((a,p)=>a+p.la,0)/g.length];
+/* iconen die elkaar raken worden een icoon met een teller; tikken zoomt in */
+const group=()=>{if(!map)return;const w=$('map').clientWidth,near=map.getZoom()>=18?20:38,ok=[],it=Object.keys(marks).map(find),rank=p=>p===H?0:p.p===S.sel?1:R.includes(p.p)?2:3;
+it.sort((a,b)=>rank(a)-rank(b)||a.m-b.m);
+for(const p of it){const e=marks[p.p].getElement(),q=map.project([p.lo,p.la]),g=rank(p)>2&&ok.find(o=>Math.hypot(o.q.x-q.x,o.q.y-q.y)<near);e.querySelector('.n')?.remove();e.grp=null;e.classList.toggle('flip',q.x>w-215&&q.x>w/2);if(g){e.hidden=true;g.g.push(p)}else{e.hidden=false;ok.push({q,e,g:[p]})}}
+for(const o of ok)if(o.g.length>1){o.e.grp=o.g;o.e.insertAdjacentHTML('beforeend',`<i class="n">${o.g.length}</i>`)}};
+let gt=0;const later=()=>{if(!gt)gt=setTimeout(()=>{gt=0;group()},120)};
 
 /* plekken */
 const chips=()=>{$('chips').innerHTML=[['','Alles',''],['fav','Bewaard',star],['book','Online boeken',''],...Object.keys(T).slice(1).map(k=>[k,T[k][0],ic(k)])].map(([k,n,i])=>`<button data-t="${k}" aria-pressed="${S.t===k}">${i}${n}</button>`).join('')};
-const card=()=>{const p=find(S.sel),h=p===H,[c,t]=h?['','']:stat(p),d=at()[0],f=fav.includes(p.p),op=$('hrs')?.open&&card.id===p.p;card.id=p.p;
+const card=()=>{const p=find(S.sel),h=p===H,[c,t]=h?['','']:stat(p),d=at()[0];$('peek').innerHTML=`<span><strong>${esc(p.n)}</strong><small>${h?'Jullie hotel':`<span class="${c}">${t}</span> · ${dist(p.m)} · ${esc(p.s||T[p.t][0])}`}</small></span><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>`;const f=fav.includes(p.p),op=$('hrs')?.open&&card.id===p.p;card.id=p.p;
 $('card').innerHTML=`<h2>${esc(p.n)}</h2><p class="meta">${h?p.s:esc(p.s||T[p.t][0])+' · '+dist(p.m)+' · ca. '+walk(p.m)+' min lopen'}</p>${h?'':`<p><span class="${c}">${t}</span>${p.h?' · '+D[d].toLowerCase()+' '+hrs(p,d).toLowerCase():''}</p>`}<p>${esc(p.d)}</p>${p.f?'<p><strong>Vooral vis op de kaart.</strong></p>':''}${p.r?`<p>${esc(p.r)}</p>`:''}<div class="act">${h?'':`${p.b?`<a class="go" href="${p.b}" target="_blank" rel="noopener">${p.bt||'Reserveer online'}</a>`:''}<button class="${p.b?'alt':'go'}" data-r="${p.p}">Route hierheen</button><button data-a="${p.p}">${R.includes(p.p)?'Uit route':'Voeg stop toe'}</button>`}${p.tel?`<a href="tel:${p.tel.replace(/[ -]/g,'')}">Bel ${p.tel}</a>`:''}${p.w?`<a href="${p.w}" target="_blank" rel="noopener">Website</a>`:''}<a href="${maps(p)}" target="_blank" rel="noopener">Google Maps</a>${h?'':`<button data-f="${p.p}" class="${f?'on':''}">${star}${f?'Bewaard':'Bewaar'}</button>`}</div>${p.h?`<details id="hrs"${op?' open':''}><summary>Tijden per dag</summary>${[1,2,3,4,5,6,0].map(i=>`<div><span>${D[i]}</span><span>${hrs(p,i)}</span></div>`).join('')}</details>`:''}`};
 const list=()=>{const q=S.q.trim().toLowerCase();
 shown=P.filter(p=>(!S.t||(S.t==='fav'?fav.includes(p.p):S.t==='book'?p.b:p.t===S.t||S.t==='atm'&&p.a))&&(!q||[p.n,p.s,p.d,T[p.t][0],p.a?'pinautomaat atm':'',p.b?'reserveren online':''].join(' ').toLowerCase().includes(q))&&(!S.when||isOpen(p,...at())));
@@ -329,8 +338,8 @@ const SKY=[[-14,'#060b1b','#0e1935','#1a2b50','#2a4068'],[-7,'#0f1a38','#25365f'
 const sky=h=>{let i=0;while(i<SKY.length-2&&h>SKY[i+1][0])i++;const a=SKY[i],b=SKY[i+1],t=Math.min(1,Math.max(0,(h-a[0])/(b[0]-a[0])));return[1,2,3,4].map(k=>mix(a[k],b[k],t))};
 const sky2=()=>{const now=Date.now(),t=new Date(now+324e5).toISOString().slice(0,16),m=+t.slice(11,13)*60+ +t.slice(14),h=alt(now),n=Math.min(1,Math.max(0,(2-h)/12)),c=sky(h),am=m<720,z=Date.parse(t.slice(0,10)+'T00:00:00+09:00');let rise=0,set=0;for(let i=0;i<1440;i+=2)if(alt(z+i*6e4)>-.833){if(!rise)rise=i;set=i}
 document.querySelector('header').style.background=`linear-gradient(${c[0]},${c[1]} 36%,${c[2]} 64%,${c[3]} 90%)`;LC.forEach((k,i)=>$('ridge').style.setProperty('--k'+i,mix(mix(k,'#5f7fbd',n*.55),'#0a1536',n*.5)));
-const X=q=>262+276*q,Y=q=>172-92*Math.sin(Math.PI*q),f=(m-rise)/(set-rise),day=h>-3;$('sun').style.display=day?'':'none';if(day)$('sun').setAttribute('transform',`translate(${X(f).toFixed(1)} ${(f<0||f>1?172+Math.min(60,(f<0?-f:f-1)*600):Y(f)).toFixed(1)})`);
-$('moon').style.display=day?'none':'';if(!day){const q=Math.min(1,(m>=set?m-set:m+1440-set)/(1440-set+rise)),p=((now/864e5-10962.76)/29.530588%1+1)%1,k=Math.cos(2*Math.PI*p)*25,w=p<.5;$('moon').setAttribute('transform',`translate(${X(q).toFixed(1)} ${(Y(q)-14).toFixed(1)})`);$('mp').setAttribute('d',`M0 -25A25 25 0 0 ${w?1:0} 0 25A${Math.abs(k).toFixed(2)} 25 0 0 ${(w?k>0:k<0)?0:1} 0 -25Z`)}
+const X=q=>540+30*q,Y=q=>105-55*Math.sin(Math.PI*q),f=(m-rise)/(set-rise),day=h>-3;$('sun').style.display=day?'':'none';if(day)$('sun').setAttribute('transform',`translate(${X(f).toFixed(1)} ${(f<0||f>1?105+Math.min(60,(f<0?-f:f-1)*600):Y(f)).toFixed(1)}) scale(.62)`);
+$('moon').style.display=day?'none':'';if(!day){const q=Math.min(1,(m>=set?m-set:m+1440-set)/(1440-set+rise)),p=((now/864e5-10962.76)/29.530588%1+1)%1,k=Math.cos(2*Math.PI*p)*25,w=p<.5;$('moon').setAttribute('transform',`translate(${X(q).toFixed(1)} ${Y(q).toFixed(1)}) scale(.95)`);$('mp').setAttribute('d',`M0 -25A25 25 0 0 ${w?1:0} 0 25A${Math.abs(k).toFixed(2)} 25 0 0 ${(w?k>0:k<0)?0:1} 0 -25Z`)}
 $('stars').style.opacity=Math.max(0,Math.min(1,(-4-h)/8));if($('li'))$('li').style.opacity=n;$('t1').textContent=t.slice(11);$('t2').textContent=(h<-6?(m>=960?'Avond':'Nacht'):h<-.833?(am?'Ochtendschemering':'Avondschemering'):am?'Ochtend':'Middag')+' in Hakuba'};
 
 /* bediening */
@@ -341,7 +350,7 @@ $('list').onclick=$('card').onclick=e=>{const b=e.target.closest('[data-p],[data
 $('stops').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{up,del}=b.dataset;if(up)[R[up-1],R[up]]=[R[up],R[up-1]];else R.splice(+del,1);upd()};
 $('from').onchange=e=>{from=e.target.value;plan(1)};$('back').checked=back;$('back').onchange=e=>{back=e.target.checked;put('hakuba-back',back);plan(1)};$('clear').onclick=()=>{R=[];upd()};
 $('reset').onclick=()=>{S={...S,t:'',q:'',when:''};$('q').value='';$('when').value='';$('plan').hidden=true;chips();card();list();home()};
-$('d2').onclick=()=>mode(false);$('d3').onclick=()=>mode(true);$('dl').onclick=download;
+$('peek').onclick=()=>$('card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('d2').onclick=()=>mode(false);$('d3').onclick=()=>mode(true);$('dl').onclick=download;
 {let ev=null;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 $('inst').hidden=app;$('how').textContent=ios?'Installeer als app: tik in Safari op het deel-icoon en kies Zet op beginscherm. Download daarna de kaart in de geïnstalleerde app.':'Installeer als app via het menu van je browser: App installeren of Toevoegen aan startscherm.';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('add').hidden=false;$('how').textContent='Zet Hakuba kaart als app op je telefoon.'});addEventListener('appinstalled',()=>$('inst').hidden=true);$('add').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;$('add').hidden=true}}
