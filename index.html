@@ -95,7 +95,7 @@ section>p+p{margin-top:10px}.kl{font-size:14px;color:var(--soft)}
 <main class="w">
 <div data-tab="kaart plekken"><div id="chips" role="group" aria-label="Type"></div></div>
 <div data-tab="kaart">
-<div id="frame"><div id="map" aria-label="Kaart van Hakuba"></div><button id="peek" aria-label="Meer over deze plek"></button><div class="seg rc" role="group" aria-label="Weergave"><button id="d2">2D</button><button id="d3">3D</button></div></div>
+<div id="frame"><div id="map" aria-label="Kaart van Hakuba"></div><button id="peek" aria-label="Meer over deze plek"></button><div class="seg rc" role="group" aria-label="Weergave"><button id="d2">2D</button><button id="d3">3D</button><button id="ec">Echoland</button></div></div>
 <a id="rbar" href="#route" hidden style="background:linear-gradient(160deg,var(--card),var(--card2));border-radius:4px;box-shadow:var(--up);margin-bottom:24px"><span id="rs"></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
 <section id="card" aria-live="polite"></section>
 </div>
@@ -147,6 +147,10 @@ const P=[
 {n:'Hakuba Taproom',t:'bar',la:36.6991447,lo:137.8453036,p:'ChIJ2SDVp9nP918Rzl-uXGlm3Mg',h:'16-22',d:'Craftbier van de tap met pubfood en burgers.'},
 {n:'Kokemomo Craft Beer Bar',t:'bar',la:36.6955766,lo:137.8469668,p:'ChIJja45IV3P918RW29psOANq6w',h:'15-23',c:[3],d:'Japanse craftbieren, pizza en gyoza.'},
 {n:'The Pub 英国調パブ',t:'bar',la:36.7077398,lo:137.8374283,p:'ChIJkb4AaeDN918R8JTNOptj-_4',h:'17-21',d:'Pub in chaletsfeer met burgers.'},
+{n:'Holy Smokes',t:'bar',la:36.6911976,lo:137.842696,p:'ChIJGZ4RjUvR918RTtgOa-nw1hE',h:'18-25',d:'Cocktailbar met muziek in Echoland, tot laat open.'},
+{n:'Music Bar studio902',t:'bar',la:36.6916749,lo:137.8427754,p:'ChIJ889Hah3O918RBDiwsfot2xg',h:'21-26',c:[2],x:{0:'19-26',1:'19-26'},d:'Muziekbar in Echoland met jamsessies. Een bezoeker meldt ¥2.000 entree.'},
+{n:'Matsurika 茉莉花',t:'bar',la:36.6909011,lo:137.8412479,p:'ChIJRYQTZ3DR918R9yNmORgt428',h:'20-26',d:'Karaoke, burgers en drankjes in Echoland, tot laat open.'},
+{n:'Vega Bar & Lounge',t:'bar',la:36.6886294,lo:137.8423244,p:'ChIJdUAt_OPR918Rs3BdoU0qEv8',h:'16-22',d:'Rustige cocktailbar met snacks, net ten zuiden van Echoland.'},
 {n:'Mocking Bird',t:'bar',la:36.6910734,lo:137.8419801,p:'ChIJ4ToP8uLR918RjDCUbLRxRkI',h:'19-24',c:[3],x:{0:'17-24'},d:'Pooltafel, in Echoland. Binnen wordt gerookt.'},
 {n:'The Rabbit Hole',t:'bar',la:36.7117656,lo:137.8311838,p:'ChIJb2ElE9nN918RO3Uc1N_Z3fo',h:'7-21:30',d:'Burgers, livemuziek en pool, in Wadano.'},
 {n:'Ohyokkuri',t:'eten',la:36.7016026,lo:137.8433472,p:'ChIJ4073-QfO918RfDtswHEkAoA',h:'12-14,17:30-21',c:[4,5],d:'Japans, bekend om de lokale stoofsoep. Ook kip teriyaki en varkensvlees.'},
@@ -159,10 +163,16 @@ const P=[
 {n:'Hummingbird',t:'eten',la:36.707048,lo:137.8390316,p:'ChIJUyxy_eDN918RyafigqlE9Iw',h:'18-22',c:[3,6],d:'Huiselijk, 6 tafels: gember-varken, gehaktbrood, yakiniku.'},
 {n:'Nonjae',t:'eten',la:36.6928748,lo:137.8482366,p:'ChIJa5zbSvzR918Rladmr08uchI',h:'12-21',d:'Lamsvlees van de grill (jingisukan) en soba.'},
 {n:'ラーメン宝来軒',s:'Ramen in Echoland',t:'eten',la:36.6910813,lo:137.8430863,p:'ChIJa6aqChXR918R_QHY5uZmaUA',h:'11:30-23',d:'Kleine ramenbar.'},
+{n:'Aguraya 胡座屋',t:'eten',la:36.6912455,lo:137.8440776,p:'ChIJyRXMALbR918ROYwpgZQXI08',h:'11:30-15,18-22',c:[4],d:'Kleine ramenzaak met dumplings in Echoland.'},
+{n:'Izakaya Koikoi',t:'eten',la:36.6914528,lo:137.8439596,p:'ChIJsWxo53jR918RP4qP5T8LdUo',h:'17:30-23',c:[1],d:'Izakaya in Echoland met sakeproeverij en paardenvlees als specialiteit.'},
+{n:'Torikatsu',t:'eten',la:36.6906442,lo:137.8419223,p:'ChIJq6qa-OLR918ROSoL4_25eww',h:'18-22',c:[3,4],x:{1:'18-23',2:'18-23'},d:'Yakitori: gegrilde kipspiesen met sake. Klein, dus reserveer.'},
+{n:'Cherry Pub',t:'eten',la:36.6894253,lo:137.8453802,p:'ChIJwZHFOuTR918RJ_JGfWOClVY',h:'17-22',c:[2],d:'Huiselijk restaurant in Echoland, met onder meer lasagne.'},
 {n:'Izakaya Hie',t:'eten',la:36.6911052,lo:137.8421072,p:'ChIJiVTu8eLR918RtiQfNGVBWb4',h:'17:30-22',f:1,d:'Veel sushi en sashimi, maar ook kipspiesen en wagyu.'},
 {n:'hybrid',t:'eten',la:36.712305,lo:137.831015,p:'ChIJU6R-VC3N918RdrO1TYIVMvk',h:'17-20:30',d:'Japans-Italiaans, prijzig, reserveren. Geef dieetwensen vooraf door.'},
 {n:'Head cafe',t:'cafe',la:36.7007016,lo:137.8393556,p:'ChIJv02-mwjO918RLTUWQdEWnTE',h:'8-17',c:[4],d:'Ontbijt en lunch vlak bij de piste.'},
 {n:"What's Good Cafe",t:'cafe',la:36.6981389,lo:137.8415216,p:'ChIJlVjTekrP918RKBRME0vOkOY',h:'7-15',c:[3,4],d:'Pannenkoeken en stevig ontbijt.'},
+{n:'Penguin Café',t:'cafe',la:36.6911159,lo:137.8433099,p:'ChIJb4kg3uLR918RCTxNfolCje4',h:'11:30-15:30,17:30-20:30',c:[3,4],d:'Burgers, tosti’s en koffie in Echoland.'},
+{n:'Cafe tOOT',t:'cafe',la:36.6895564,lo:137.8460003,p:'ChIJpcraWRPR918RS8EU78m0ebU',h:'15-21',d:'Afhaaltentje met warme chocolademelk en churros.'},
 {n:'Sounds Like Café',t:'cafe',la:36.690753,lo:137.8415744,p:'ChIJVUiaFgLO918RYteRZIWoaUo',h:'8:30-16',c:[0,6],d:'Brunch, burgers en taart in Echoland.'},
 {n:'Happo Bus Terminal',t:'bus',la:36.701586,lo:137.8457306,p:'ChIJhda7bf3N918Ra1-RQSZAbXY',h:'8-16:30',d:'Bussen naar Nagano, Tokio en andere skigebieden. De tijden gelden voor de infobalie. Met lockers en volgens skigidsen een pinautomaat.'},
 {n:'Bushalte Mount',t:'bus',la:36.70158,lo:137.84402,p:'halte-mount',d:'Dichtstbijzijnde halte, vlak bij het hotel. Hier stoppen H1 en H2, de gratis bussen naar de pistes van Happo-One.'},
@@ -197,7 +207,16 @@ const P=[
 {n:'Kurita Clinic',t:'zorg',la:36.6958359,lo:137.860417,p:'ChIJgaRijwLS918RjdrKYI1pAcI',h:'14-17',c:[0],x:{1:'8:30-11:30,15-17',4:'15-17',5:'15:30-17',6:'8:30-11:30'},tel:'+81 261-72-2428',d:'Arts met röntgen. Alleen contant.'},
 {n:'Ohta Pharmacy',t:'zorg',la:36.6947518,lo:137.8621507,p:'ChIJtYF6rwPS918R_A2ZHf6S4fE',h:'9-19',c:[0],tel:'+81 261-72-5593',d:'Engelssprekende apotheek bij het station.'}];
 // b = boeken, bt = knoptekst, w = website, tel, r = reserveren/betalen, a = pinautomaat
-const X={"Unjaune": {"b": "https://www.tablecheck.com/en/unjaune-hakuba"},
+const X={"Holy Smokes": {"tel": "+81 80-9674-2568"},
+"Music Bar studio902": {"tel": "+81 261-72-5151"},
+"Matsurika 茉莉花": {"tel": "+81 80-4397-3951"},
+"Vega Bar & Lounge": {"tel": "+81 261-85-2789"},
+"Izakaya Koikoi": {"tel": "+81 70-9396-6294"},
+"Torikatsu": {"tel": "+81 90-4544-1173"},
+"Cherry Pub": {"tel": "+81 261-85-2465"},
+"Penguin Café": {"tel": "+81 80-8182-4246"},
+"Cafe tOOT": {"tel": "+81 90-9040-7961"},
+"Unjaune": {"b": "https://www.tablecheck.com/en/unjaune-hakuba"},
 "hybrid": {"b": "https://www.tablecheck.com/en/hybrid-hakuba", "w": "https://www.hybridhakuba.com/restaurant", "tel": "+81 70-3312-0852"},
 "Izakaya Hie": {"b": "https://www.tablecheck.com/en/izakaya-hie/reserve", "tel": "+81 261-72-8035", "r": "In de winter is reserveren nodig."},
 "Hakuba Taproom": {"b": "https://www.tablecheck.com/en/hakuba-taproom", "tel": "+81 261-75-0075"},
@@ -306,14 +325,14 @@ const style=()=>{const n=night.matches,q=(a,b)=>n?b:a,Z=(...a)=>['interpolate',[
  tx('peak','mountain_peak',null,13,{'text-field':['concat','▲ ',name,['case',['has','ele'],['concat','\n',['to-string',['get','ele']],' m'],'']]}),
  {...tx('hamlet','place',cls('suburb','hamlet','neighbourhood','quarter'),12),minzoom:14.5},tx('town','place',cls('town','village'),15)]}};
 let map=null;
-const MAIN=[137.8405,36.7008],cam=()=>threeD?{center:MAIN,zoom:14.5,pitch:62,bearing:-78}:{center:[137.8408,36.7012],zoom:14.1,pitch:0,bearing:0};
+const MAIN=[137.8425,36.6974],cam=()=>threeD?{center:MAIN,zoom:13.6,pitch:55,bearing:-78}:{center:[137.8425,36.6964],zoom:13.8,pitch:0,bearing:0};
 const terrain=()=>map.setTerrain(threeD?{source:'dem',exaggeration:1.25}:null);
 const mode=(v,mv=true)=>{threeD=v;put('hakuba-3d',v);$('d2').setAttribute('aria-pressed',!v);$('d3').setAttribute('aria-pressed',v);if(map&&mv){if(map.isStyleLoaded())terrain();else map.once('idle',terrain);map.easeTo({...(({pitch,bearing})=>({pitch,bearing}))(cam()),duration:900})}};
 const boot=()=>{if(!window.maplibregl){$('map').innerHTML='<p style="padding:70px 18px">De kaart kon niet laden. Open de app een keer met internet.</p>';return}
  maplibregl.addProtocol('kaart',async(p,ac)=>{const r=await grab('https://'+p.url.slice(8),ac&&ac.signal);return{data:p.type==='json'?await r.json():await r.arrayBuffer()}});
  try{map=new maplibregl.Map({container:'map',style:style(),...cam(),minZoom:11.5,maxZoom:19,maxPitch:75,maxBounds:[[137.62,36.52],[138.05,36.88]],attributionControl:{compact:true},transformRequest:u=>/^https:\/\/(tiles\.openfreemap\.org|s3\.amazonaws\.com)\//.test(u)?{url:'kaart://'+u.slice(8)}:{url:u}})}catch(e){map=null;$('map').innerHTML='<p style="padding:70px 18px">Dit toestel kan de 3D-kaart niet tonen. De lijst en routes werken wel.</p><p style="padding:0 18px;font-size:13px;overflow-wrap:anywhere">'+esc(String(e&&e.message||e)).slice(0,200)+'</p>';return}
  map.addControl(new maplibregl.NavigationControl({visualizePitch:true,showZoom:!matchMedia('(pointer:coarse)').matches}),'top-right');
- map.addControl({onAdd(){const d=this.d=document.createElement('div');d.className='maplibregl-ctrl maplibregl-ctrl-group';d.innerHTML='<button id="home" aria-label="Naar het hotel"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button><button id="loc" aria-label="Mijn locatie"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>';return d},onRemove(){this.d.remove()}},'top-right');
+ map.addControl({onAdd(){const d=this.d=document.createElement('div');d.className='maplibregl-ctrl maplibregl-ctrl-group';d.innerHTML='<button id="home" aria-label="Overzicht van hotel tot Echoland"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button><button id="loc" aria-label="Mijn locatie"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>';return d},onRemove(){this.d.remove()}},'top-right');
  map.on('style.load',terrain);map.on('error',e=>console.warn(e.error&&e.error.message));
  const lab=()=>$('map').classList.toggle('lab',map.getZoom()>=17);map.on('zoom',lab);lab();map.on('move',later);map.on('idle',group);
  night.addEventListener('change',()=>map.setStyle(style()));
@@ -440,7 +459,7 @@ $('list').onclick=$('card').onclick=e=>{const b=e.target.closest('[data-p],[data
 $('stops').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{up,del}=b.dataset;if(up)[R[up-1],R[up]]=[R[up],R[up-1]];else R.splice(+del,1);upd()};
 $('from').onchange=e=>{from=e.target.value;plan(1)};$('back').checked=back;$('back').onchange=e=>{back=e.target.checked;put('hakuba-back',back);plan(1)};$('clear').onclick=()=>{R=[];upd()};
 $('reset').onclick=()=>{S={...S,t:'',q:'',when:''};$('q').value='';$('when').value='';$('plan').hidden=true;chips();card();list();home()};
-$('peek').onclick=()=>$('card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('d2').onclick=()=>mode(false);$('d3').onclick=()=>mode(true);$('dl').onclick=download;
+$('peek').onclick=()=>$('card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('d2').onclick=()=>mode(false);$('d3').onclick=()=>mode(true);$('ec').onclick=()=>map&&map.flyTo({...cam(),center:[137.8431,36.6907],zoom:15.7,duration:1200});$('dl').onclick=download;
 {let ev=null;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 $('inst').hidden=app;$('how').textContent=ios?'Installeer als app: tik in Safari op het deel-icoon en kies Zet op beginscherm. Download daarna de kaart in de geïnstalleerde app.':'Installeer als app via het menu van je browser: App installeren of Toevoegen aan startscherm.';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('add').hidden=false;$('how').textContent='Zet Hakuba kaart als app op je telefoon.'});addEventListener('appinstalled',()=>$('inst').hidden=true);$('add').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;$('add').hidden=true}}
