@@ -100,7 +100,7 @@ section>p+p{margin-top:10px}.kl{font-size:14px;color:var(--soft)}
 <section id="card" aria-live="polite"></section>
 </div>
 <div data-tab="plekken" hidden>
-<section class="tools"><input id="q" type="search" placeholder="Zoek, bv. burger" aria-label="Zoeken"><select id="when" aria-label="Openingstijd"><option value="">Alle tijden</option><option value="now">Nu open</option><option value="plan">Open op…</option></select>
+<section class="tools"><input id="q" type="search" placeholder="Zoek, bv. burger" aria-label="Zoeken"><select id="area" aria-label="Buurt"><option value="">Alle buurten</option><option value="happo">Happo, rond het hotel</option><option value="echo">Echoland</option><option value="wad">Wadano</option><option value="sta">Station en hoofdweg</option></select><select id="when" aria-label="Openingstijd"><option value="">Alle tijden</option><option value="now">Nu open</option><option value="plan">Open op…</option></select>
 <div id="plan" class="two" hidden><select id="day" aria-label="Dag"><option value="1">Maandag</option><option value="2">Dinsdag</option><option value="3">Woensdag</option><option value="4">Donderdag</option><option value="5">Vrijdag</option><option value="6">Zaterdag</option><option value="0">Zondag</option></select><select id="hour" aria-label="Tijd"></select></div></section>
 <h2 id="count"></h2><ul id="list"></ul>
 <section id="empty" hidden><p>Niets gevonden met deze filters.</p><div class="act"><button id="reset">Filters wissen</button></div></section>
@@ -152,6 +152,12 @@ const P=[
 {n:'Matsurika 茉莉花',t:'bar',la:36.6909011,lo:137.8412479,p:'ChIJRYQTZ3DR918R9yNmORgt428',h:'20-26',d:'Karaoke, burgers en drankjes in Echoland, tot laat open.'},
 {n:'Vega Bar & Lounge',t:'bar',la:36.6886294,lo:137.8423244,p:'ChIJdUAt_OPR918Rs3BdoU0qEv8',h:'16-22',d:'Rustige cocktailbar met snacks, net ten zuiden van Echoland.'},
 {n:'Mocking Bird',t:'bar',la:36.6910734,lo:137.8419801,p:'ChIJ4ToP8uLR918RjDCUbLRxRkI',h:'19-24',c:[3],x:{0:'17-24'},d:'Pooltafel, in Echoland. Binnen wordt gerookt.'},
+{n:"Asunaro Vino Bar",t:'bar',la:36.6908954,lo:137.8412060,p:'ChIJY_RTWOLR918R6SniGviiCCs',h:'17-23',c:[1],d:"Rustige wijnbar met eten in Echoland. Reserveren is slim."},
+{n:"Berbies",t:'bar',la:36.6906390,lo:137.8410256,p:'ChIJRY6XMCvR918RUnmYNoccg5A',h:'17:30-23',d:"Kleine bar in Echoland met bier, kip teriyaki en zelfgebakken brood."},
+{n:"Recovery Bar",t:'bar',la:36.7018980,lo:137.8378130,p:'ChIJBTPrt2jP918RsK8-FAsxQ0Y',h:'17-24',x:{1:'12-24'},d:"Relaxte bar bij de gondel, met burgers en gefrituurde kip."},
+{n:"Nohland Hakuba Stand",t:'bar',la:36.7028280,lo:137.8365373,p:'ChIJFbc4H6PP918R1a3iv1gP5dw',h:'11-18',d:"Bar bij de gondel, overdag open."},
+{n:"Goldy's Cafe & Pub",t:'bar',la:36.6966151,lo:137.8601508,p:'ChIJxYyMgrLT918RoUiSt_7DWxc',h:'11-24',d:"Pub met grote porties, zoals chicken parmesan. Richting het station."},
+{n:"Kojiro Izakaya & Bar",t:'bar',la:36.6970365,lo:137.8542241,p:'ChIJE9ePEwDS918RlVO4He6WXJA',h:'17-23:30',c:[3],d:"Lokale Japanse bar met yakitori. Volgens een bezoeker minimaal twee drankjes per persoon."},
 {n:'The Rabbit Hole',t:'bar',la:36.7117656,lo:137.8311838,p:'ChIJb2ElE9nN918RO3Uc1N_Z3fo',h:'7-21:30',d:'Burgers, livemuziek en pool, in Wadano.'},
 {n:'Ohyokkuri',t:'eten',la:36.7016026,lo:137.8433472,p:'ChIJ4073-QfO918RfDtswHEkAoA',h:'12-14,17:30-21',c:[4,5],d:'Japans, bekend om de lokale stoofsoep. Ook kip teriyaki en varkensvlees.'},
 {n:'Izakaya Cakuichi',t:'eten',la:36.7006291,lo:137.8410411,p:'ChIJu9_RLQbO918RLn7AwxK6Vo0',h:'18-22',c:[2],d:'Izakaya met ca. 12 plaatsen. Alleen met reservering; laat het hotel bellen.'},
@@ -168,7 +174,50 @@ const P=[
 {n:'Torikatsu',t:'eten',la:36.6906442,lo:137.8419223,p:'ChIJq6qa-OLR918ROSoL4_25eww',h:'18-22',c:[3,4],x:{1:'18-23',2:'18-23'},d:'Yakitori: gegrilde kipspiesen met sake. Klein, dus reserveer.'},
 {n:'Cherry Pub',t:'eten',la:36.6894253,lo:137.8453802,p:'ChIJwZHFOuTR918RJ_JGfWOClVY',h:'17-22',c:[2],d:'Huiselijk restaurant in Echoland, met onder meer lasagne.'},
 {n:'Izakaya Hie',t:'eten',la:36.6911052,lo:137.8421072,p:'ChIJiVTu8eLR918RtiQfNGVBWb4',h:'17:30-22',f:1,d:'Veel sushi en sashimi, maar ook kipspiesen en wagyu.'},
+{n:"C'mon Park",t:'eten',la:36.6930823,lo:137.8443880,p:'ChIJKc1UWgDR918RdRP8ZxUSxEY',h:'17-23',d:"Foodtruckplein in Echoland met een stuk of tien trucks. Alleen buiten zitten, handig als alles vol is."},
+{n:"Yuki Burger",t:'eten',la:36.6921611,lo:137.8438414,p:'ChIJv6xt5wrR918RuFdDgx0o6AM',h:'17-22',d:"Grote burgers en verse friet in Echoland."},
+{n:"Marutama Ramen & Bar",t:'eten',la:36.6917380,lo:137.8451700,p:'ChIJy8e3PWHR918Rp7wOFoXBzI8',h:'12-21',d:"Ramen, mazesoba en gyoza in Echoland."},
+{n:"B.O.S",t:'eten',la:36.6918588,lo:137.8450758,p:'ChIJebe5KP3R918R2xf2f-Y9xRs',d:"Okonomiyaki in Echoland. Klein en zonder reservering, dus reken op wachten."},
+{n:"TacoTaco",t:'eten',la:36.6914770,lo:137.8441340,p:'ChIJ889Hah3O918R0y2ZTvmdhLo',h:'17-22:30',c:[2],d:"Taco’s, nacho’s en guacamole in Echoland. Vaak volgeboekt."},
+{n:"Calico",t:'eten',la:36.6912236,lo:137.8425922,p:'ChIJe_j0R9zR918RMhKzKG_0pHQ',h:'7-22',d:"De hele dag open in Echoland, met burgers, wings en salades."},
+{n:"Pietro",t:'eten',la:36.6911729,lo:137.8437855,p:'ChIJbQ91bQXR918RZ6Ii86MT2zI',h:'6:45-14,17-24',d:"Italiaans in Echoland: pizza en lasagne. Ook ontbijt."},
+{n:"Yuki Famiglia",t:'eten',la:36.6904084,lo:137.8453415,p:'ChIJm2HxyaTR918ReXYLu9iioEY',h:'17-21:30',d:"Pizza’s en pasta in Echoland."},
+{n:"Horai En",t:'eten',la:36.6910860,lo:137.8430914,p:'ChIJS8zQMqPR918RP8RDmAG5K1M',h:'12-23',d:"Yakiniku en Koreaanse gerechten zoals bibimbap, in Echoland. Ruim, ook voor groepen."},
+{n:"Treasure Steak",t:'eten',la:36.6911026,lo:137.8431193,p:'ChIJY6EyWxDR918RDkKq_cexYyo',h:'12-22:30',d:"Steaks met onbeperkt salade, soep en rijst, in Echoland."},
+{n:"Fushimiya 伏見屋",t:'eten',la:36.6906088,lo:137.8453867,p:'ChIJUxsca3nN918RLLNGT4SLqe0',h:'16-22',d:"Yakiniku met Hida-rundvlees in Echoland."},
+{n:"Wagyu Kobeya",t:'eten',la:36.6909111,lo:137.8489377,p:'ChIJo2t1m97N918RSYDRb70FmRg',h:'17-21:30',c:[5],x:{4:'17-21'},d:"Kobe-rund en wagyu van de grill, prijzig. Volgens een bezoeker halen ze je op en brengen ze je terug; vraag ernaar."},
+{n:"Hakuba Shokudou 白馬食堂",t:'eten',la:36.6906526,lo:137.8410555,p:'ChIJfWJ5FQDR918RiJnlDDlERG4',h:'12-15,17:30-21',d:"Eenvoudig en betaalbaar Japans in Echoland: teriyaki, curry en wagyu met rijst."},
+{n:"Meteor Dining",t:'eten',la:36.6891642,lo:137.8435700,p:'ChIJnzP5EnLR918Rr2TdWnAX7q8',h:'17-20:30',c:[3],d:"Ramen en udon in Echoland, ook vegetarisch en vegan. Reserveren is slim."},
+{n:"Restaurant Cheshire",t:'eten',la:36.6904360,lo:137.8385495,p:'ChIJe5osBeLR918Rdq8ClStfyZc',h:'14:30-19:30',d:"Goedkoop en huiselijk in Echoland: ramen, udon, tonkatsu en katsucurry. Zonder reservering."},
+{n:"West Mountain",t:'eten',la:36.6919300,lo:137.8450711,p:'ChIJaUICJv3R918RKryTwAuUJjE',h:'17:30-21:45',f:1,d:"Sushi in Echoland."},
+{n:"Sanfermo Pizza & BBQ",t:'eten',la:36.6861707,lo:137.8463255,p:'ChIJO7dFp9nR918RJVbgiPQCdGw',h:'17-22',c:[3],d:"Pizza en barbecue, ten zuiden van Echoland. Reserveren is slim."},
+{n:"Soup Curry Momo",t:'eten',la:36.6947946,lo:137.8471178,p:'ChIJEwYGDP7R918RGjNHGNBVuJE',h:'17:30-20:30',d:"Curry met naan, tussen Happo en Echoland."},
+{n:"Trattoria Liberta",t:'eten',la:36.6953538,lo:137.8500308,p:'ChIJTXpsvWjR918RILsZhsMkjOU',h:'17-21',d:"Italiaanse pasta, tussen Happo en het station."},
+{n:"Wagyu Samurai",t:'eten',la:36.7018251,lo:137.8445261,p:'ChIJh1qvdGPN918RZ3DBKvInbjY',h:'12-24',d:"Yakiniku met wagyu, bijna naast het hotel. Prijzig en de meningen zijn verdeeld."},
+{n:"Izakaya Kihachi 㐂八",t:'eten',la:36.7014324,lo:137.8450731,p:'ChIJ28QwbAjO918RGRnOYZqfLPA',h:'18-22',c:[1],d:"Kleine izakaya met yakitori, chicken nanban en tofu. Reserveren is slim. Op 31 december en 1 januari dicht."},
+{n:"Ko-bo 酒とご飯",t:'eten',la:36.7016269,lo:137.8451667,p:'ChIJd04h-yzN918R_PLTOn2mxww',h:'18-23',d:"Izakaya vlak bij het hotel."},
+{n:"Happo Hanten 八方飯店",t:'eten',la:36.7015498,lo:137.8425383,p:'ChIJIZa0hmHP918RppsCPHkNLgs',h:'11:30-20',d:"Japans-Chinees: gyoza, ramen, gebakken rijst en mapo tofu."},
+{n:"Sushi Sakai",t:'eten',la:36.7011053,lo:137.8425197,p:'ChIJSc9R5nHP918RFnkkgfpq2r8',h:'17:30-22',c:[2],f:1,d:"Verfijnde sushi met een vast menu, prijzig."},
+{n:"Hakuba Pizza",t:'eten',la:36.7011380,lo:137.8420899,p:'ChIJowVgqvvR918Ru6JNhnhHyZw',h:'15-20:30',d:"Pizza’s, bezorgt ook. Glutenvrij mogelijk."},
+{n:"YamaBuki",t:'eten',la:36.7019341,lo:137.8417324,p:'ChIJX0z-Hg_P918R-BSlxtqQt7I',h:'17-20:30',d:"Japanse stoofpotten met varkensvlees en groenten, ook sashimi."},
+{n:"Ramen Bar Marutama55",t:'eten',la:36.7010888,lo:137.8417714,p:'ChIJdQD9nWLP918RC81KNO3Wfj4',h:'12-21',d:"Ramen en gyoza in Happo, zelfde keten als Marutama in Echoland."},
+{n:"Happo Bijin",t:'eten',la:36.7008382,lo:137.8462693,p:'ChIJ2Q-NhP3N918RPnVPUzQVz3s',h:'11:30-17:30',c:[1, 4],d:"Ramenzaak bij de Bus Terminal, met grote porties."},
+{n:"Lantern Hakuba",t:'eten',la:36.7046850,lo:137.8441842,p:'ChIJsZljdkTN918Rqiey2jTi4EE',h:'17-22',d:"Thais: pad thai en groene curry."},
+{n:"Blizzard",t:'eten',la:36.7016995,lo:137.8378873,p:'ChIJBcyImDXP918RDMWtyHrWzWw',h:'11-24',d:"Pizza uit de houtoven, pasta en drankjes bij de gondel."},
+{n:"Nikusho Nakazawa",t:'eten',la:36.6992265,lo:137.8544315,p:'ChIJB4HG1uXN918REY6fzpKvXuU',h:'16:30-23',c:[3],d:"Wagyu van de tafelgrill, met vast menu. Prijzig."},
+{n:"Kicchonchon",t:'eten',la:36.6965172,lo:137.8560958,p:'ChIJQ6QKXwDS918RTn7HwKZv8nM',h:'17:30-22',c:[2],d:"Lokale izakaya vol oude skiposters, bij Mimizuku Onsen."},
+{n:"Bacchus",t:'eten',la:36.6964423,lo:137.8629817,p:'ChIJrx3UCATS918R5Uw5RGipziI',h:'18-23',x:{5:'18-24',6:'18-24'},d:"Bistro tegenover het station: pizza, pasta en drankjes."},
+{n:"Wagyu Shabu Shabu Hakuba",t:'eten',la:36.6957948,lo:137.8626791,p:'ChIJdXkEqK7T918Rpq3mBjsld_I',h:'17-21',d:"Individuele hotpot met wagyu bij het station. Volgens een bezoeker vanaf ¥12.500 per persoon."},
+{n:"Hanaya",t:'eten',la:36.6956531,lo:137.8625953,p:'ChIJgaRijwLS918R5yQhJVec0E0',h:'18-22',c:[4],d:"Izakaya bij het station, met onder meer tempura en sashimi."},
+{n:"Kikyo-ya",t:'eten',la:36.6918794,lo:137.8610334,p:'ChIJkfXBAvjR918Rf-h0w8YBCdU',h:'11:30-13:30,17-20:30',x:{2:'17-20:30',6:'17-20:30'},f:1,d:"Sushi, soba en tempura aan de hoofdweg."},
+{n:"Ramen Tottsuan",t:'eten',la:36.6899010,lo:137.8595114,p:'ChIJ42SAFPfR918R_4VyUscGUZQ',h:'11-13:30,17-19:45',c:[3],x:{6:'11-13:45,17-19:45',0:'11-13:45,17-19:45'},d:"Populaire kleine ramenzaak aan de hoofdweg. Alleen contant."},
+{n:"Shouan",t:'eten',la:36.6938757,lo:137.8620734,p:'ChIJw9yx_ALS918RhzW4iiHhQ4A',h:'11-14:30',d:"Verse soba en tempura voor de lunch. Geen creditcard."},
+{n:"Bottega Italiana",t:'eten',la:36.6876173,lo:137.8588350,p:'ChIJ4VBDei3R918R1bCxg6jxpE8',h:'17-24',c:[0],d:"Italiaans met risotto, pasta en wijn, aan de hoofdweg."},
+{n:"Heyza Thai Izakaya",t:'eten',la:36.6831253,lo:137.8516186,p:'ChIJU9YkBzTR918RhHqyhCsqK0U',h:'17-21',d:"Thais in Misorano: groene curry en gegrilde kip."},
 {n:'hybrid',t:'eten',la:36.712305,lo:137.831015,p:'ChIJU6R-VC3N918RdrO1TYIVMvk',h:'17-20:30',d:'Japans-Italiaans, prijzig, reserveren. Geef dieetwensen vooraf door.'},
+{n:"Molika Café",t:'cafe',la:36.6907424,lo:137.8403945,p:'ChIJq6o-aOLR918R3Eg1ImnSAAk',h:'7-17',d:"Ontbijt en koffie met taart in Echoland."},
+{n:"Sakulala Bakery",t:'cafe',la:36.6894709,lo:137.8393305,p:'ChIJMRJLk0rR918RoZ1bnGcGM5s',h:'9:30-16',c:[1, 2, 3],d:"Bakkerij met koffie en melkdonuts in Echoland. Vaak snel uitverkocht."},
+{n:"Mon Pigeon",t:'cafe',la:36.6859516,lo:137.8462653,p:'ChIJLXZR_eXR918R18wiWjderg0',h:'10:30-19:30',c:[1, 2, 5],d:"Taartjes en pizza in een huiselijk café, ten zuiden van Echoland."},
 {n:'Head cafe',t:'cafe',la:36.7007016,lo:137.8393556,p:'ChIJv02-mwjO918RLTUWQdEWnTE',h:'8-17',c:[4],d:'Ontbijt en lunch vlak bij de piste.'},
 {n:"What's Good Cafe",t:'cafe',la:36.6981389,lo:137.8415216,p:'ChIJlVjTekrP918RKBRME0vOkOY',h:'7-15',c:[3,4],d:'Pannenkoeken en stevig ontbijt.'},
 {n:'Penguin Café',t:'cafe',la:36.6911159,lo:137.8433099,p:'ChIJb4kg3uLR918RCTxNfolCje4',h:'11:30-15:30,17:30-20:30',c:[3,4],d:'Burgers, tosti’s en koffie in Echoland.'},
@@ -207,7 +256,46 @@ const P=[
 {n:'Kurita Clinic',t:'zorg',la:36.6958359,lo:137.860417,p:'ChIJgaRijwLS918RjdrKYI1pAcI',h:'14-17',c:[0],x:{1:'8:30-11:30,15-17',4:'15-17',5:'15:30-17',6:'8:30-11:30'},tel:'+81 261-72-2428',d:'Arts met röntgen. Alleen contant.'},
 {n:'Ohta Pharmacy',t:'zorg',la:36.6947518,lo:137.8621507,p:'ChIJtYF6rwPS918R_A2ZHf6S4fE',h:'9-19',c:[0],tel:'+81 261-72-5593',d:'Engelssprekende apotheek bij het station.'}];
 // b = boeken, bt = knoptekst, w = website, tel, r = reserveren/betalen, a = pinautomaat
-const X={"Holy Smokes": {"tel": "+81 80-9674-2568"},
+const X={"Asunaro Vino Bar": {"tel": "+81 80-2207-5950"},
+"Berbies": {"tel": "+81 90-2433-5404"},
+"Goldy's Cafe & Pub": {"tel": "+81 80-6341-5435"},
+"Kojiro Izakaya & Bar": {"tel": "+81 261-72-3031"},
+"C'mon Park": {"tel": "+81 90-1760-3988"},
+"Yuki Burger": {"tel": "+81 80-9326-2977"},
+"Calico": {"tel": "+81 80-9674-2568"},
+"Pietro": {"tel": "+81 261-72-6666"},
+"Yuki Famiglia": {"tel": "+81 70-3794-8450"},
+"Horai En": {"tel": "+81 261-85-5445"},
+"Treasure Steak": {"tel": "+81 261-85-0258"},
+"Fushimiya 伏見屋": {"tel": "+81 261-85-7720"},
+"Wagyu Kobeya": {"tel": "+81 261-72-5382"},
+"Meteor Dining": {"tel": "+81 80-8975-0556"},
+"West Mountain": {"tel": "+81 80-6985-0739"},
+"Sanfermo Pizza & BBQ": {"tel": "+81 261-85-4201"},
+"Soup Curry Momo": {"tel": "+81 261-72-7715"},
+"Trattoria Liberta": {"tel": "+81 90-1432-1856"},
+"Wagyu Samurai": {"tel": "+81 261-85-2571"},
+"Izakaya Kihachi 㐂八": {"tel": "+81 261-72-3950"},
+"Ko-bo 酒とご飯": {"tel": "+81 50-3033-2756"},
+"Sushi Sakai": {"tel": "+81 50-4560-4718"},
+"Hakuba Pizza": {"tel": "+81 90-3082-2114"},
+"YamaBuki": {"tel": "+81 70-4171-8589"},
+"Happo Bijin": {"tel": "+81 261-72-5377"},
+"Lantern Hakuba": {"tel": "+81 261-85-4108"},
+"Blizzard": {"tel": "+81 50-4560-4818"},
+"Nikusho Nakazawa": {"tel": "+81 261-75-1129"},
+"Kicchonchon": {"tel": "+81 261-72-2833"},
+"Bacchus": {"tel": "+81 261-72-4589"},
+"Hanaya": {"tel": "+81 261-72-4760"},
+"Kikyo-ya": {"tel": "+81 261-72-3633"},
+"Ramen Tottsuan": {"tel": "+81 261-85-6866"},
+"Shouan": {"tel": "+81 261-72-7207"},
+"Bottega Italiana": {"tel": "+81 70-1274-3683"},
+"Heyza Thai Izakaya": {"tel": "+81 80-5132-9069"},
+"Molika Café": {"tel": "+81 261-72-5939"},
+"Sakulala Bakery": {"tel": "+81 90-2450-9309"},
+"Mon Pigeon": {"tel": "+81 261-72-3535"},
+"Holy Smokes": {"tel": "+81 80-9674-2568"},
 "Music Bar studio902": {"tel": "+81 261-72-5151"},
 "Matsurika 茉莉花": {"tel": "+81 80-4397-3951"},
 "Vega Bar & Lounge": {"tel": "+81 261-85-2789"},
@@ -281,7 +369,8 @@ for(let i=14;i<=51;i++)$('hour').add(new Option(clock(i*30),i*30));
 
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let fav=get('hakuba-fav',[]),R=get('hakuba-route',[]).filter(i=>P.some(p=>p.p===i)),back=get('hakuba-back',false),from='hotel',me=null,marks={},seq=0,geo=null;
-let S={t:'',q:'',when:'',day:'1',hour:'1140',sel:H.p},shown=P,threeD=get('hakuba-3d',true);
+const buurt=p=>p.la<36.694&&p.la>36.685&&p.lo<137.85&&p.lo>137.838?'echo':p.la>36.7045&&p.la<36.715&&p.lo<137.842?'wad':p.la>36.683&&p.la<36.704&&p.lo>=137.849&&p.lo<137.87?'sta':p.la>=36.694&&p.la<36.706&&p.lo<137.849?'happo':'';
+let S={a:'',t:'',q:'',when:'',day:'1',hour:'1140',sel:H.p},shown=P,threeD=get('hakuba-3d',true);
 const find=i=>P.find(p=>p.p===i)||H;
 const at=()=>S.when==='plan'?(+S.hour>=1440?[(+S.day+1)%7,+S.hour-1440]:[+S.day,+S.hour]):nowJ();
 const stat=p=>{if(p.p.startsWith('halte'))return['meta',walk(p.m)+' min lopen'];const o=isOpen(p,...at()),pl=S.when==='plan';if(p.n==='Happo Bus Terminal')return o?['open','Infobalie open']:['meta','Infobalie dicht'];return o===null?['meta','Tijden onbekend']:o?['open',pl?'Dan open':'Nu open']:['shut',pl?'Dan dicht':'Nu dicht']};
@@ -357,7 +446,7 @@ const chips=()=>{$('chips').innerHTML=[['','Alles',''],['fav','Bewaard',star],['
 const card=()=>{const p=find(S.sel),h=p===H,[c,t]=h?['','']:stat(p),d=at()[0];$('peek').innerHTML=`<span><strong>${esc(p.n)}</strong><small>${h?'Jullie hotel':`<span class="${c}">${t}</span> · ${dist(p.m)} · ${esc(p.s||(p.t==='bus'?'Bushalte':T[p.t][0]))}`}</small></span><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>`;const f=fav.includes(p.p),op=$('hrs')?.open&&card.id===p.p;card.id=p.p;
 $('card').innerHTML=`<h2>${esc(p.n)}</h2><p class="meta">${h?p.s:esc(p.s||(p.t==='bus'?'Bushalte':T[p.t][0]))+' · '+dist(p.m)+' · ca. '+walk(p.m)+' min lopen'}</p>${h||p.p.startsWith('halte')?'':`<p><span class="${c}">${t}</span>${p.h?' · '+D[d].toLowerCase()+' '+hrs(p,d).toLowerCase():''}</p>`}<p>${esc(p.d)}</p>${p.f?'<p><strong>Vooral vis op de kaart.</strong></p>':''}${p.pr?`<p>Diner gemiddeld ca. ¥${String(p.pr).replace(/\B(?=(\d{3})+$)/g,'.')} per persoon.</p>`:''}${p.r?`<p>${esc(p.r)}</p>`:''}${p.t==='bus'?vert(p):''}<div class="act">${p.t==='bus'?'<a class="alt" href="#bus">Heel busschema</a>':''}${h?'':`${p.b?`<a class="go" href="${p.b}" target="_blank" rel="noopener">${p.bt||'Reserveer online'}</a>`:''}<button class="${p.b?'alt':'go'}" data-r="${p.p}">Route hierheen</button><button data-a="${p.p}">${R.includes(p.p)?'Uit route':'Voeg stop toe'}</button>`}${(p.l||[]).concat(p.w?[['Website',p.w]]:[]).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}${p.tel?`<a href="tel:${p.tel.replace(/[ -]/g,'')}">Bel ${p.tel}</a>`:''}<a href="${maps(p)}" target="_blank" rel="noopener">${/bar|eten|cafe/.test(p.t)?"Foto's en menu (Google Maps)":'Google Maps'}</a>${h?'':`<button data-f="${p.p}" class="${f?'on':''}">${star}${f?'Bewaard':'Bewaar'}</button>`}</div>${p.h?`<details id="hrs"${op?' open':''}><summary>Tijden per dag</summary>${[1,2,3,4,5,6,0].map(i=>`<div><span>${D[i]}</span><span>${hrs(p,i)}</span></div>`).join('')}</details>`:''}`};
 const list=()=>{const q=S.q.trim().toLowerCase();
-shown=P.filter(p=>(!S.t||(S.t==='fav'?fav.includes(p.p):S.t==='book'?p.b:p.t===S.t||S.t==='atm'&&p.a))&&(!q||[p.n,p.s,p.d,T[p.t][0],p.a?'pinautomaat atm':'',p.b?'reserveren online':''].join(' ').toLowerCase().includes(q))&&(!S.when||isOpen(p,...at())));
+shown=P.filter(p=>(!S.a||buurt(p)===S.a)&&(!S.t||(S.t==='fav'?fav.includes(p.p):S.t==='book'?p.b:p.t===S.t||S.t==='atm'&&p.a))&&(!q||[p.n,p.s,p.d,buurt(p)==='echo'?'echoland':'',T[p.t][0],p.a?'pinautomaat atm':'',p.b?'reserveren online':''].join(' ').toLowerCase().includes(q))&&(!S.when||isOpen(p,...at())));
 $('count').textContent=shown.length+(shown.length===1?' plek':' plekken')+', dichtstbij eerst';$('empty').hidden=!!shown.length;
 $('list').innerHTML=shown.map(p=>{const[c,t]=stat(p),f=fav.includes(p.p);return`<li><button class="row" data-p="${p.p}"><i>${ic(p.t)}</i><span><strong>${esc(p.n)}</strong><small class="${c}">${t}</small></span><span>${dist(p.m)}</span></button><button class="star ${f?'on':''}" data-f="${p.p}" aria-pressed="${f}" aria-label="${esc(p.n)} bewaren">${star}</button></li>`}).join('');draw()};
 const pick=(id,fly)=>{S.sel=id;const p=find(id);if(fly){go('kaart');scrollTo(0,0);map&&map.flyTo({center:[p.lo,p.la],zoom:Math.max(map.getZoom(),15.5),duration:900})}card();draw()};
@@ -453,13 +542,13 @@ $('stars').style.opacity=Math.max(0,Math.min(1,(-4-h)/8));if($('li'))$('li').sty
 
 /* bediening */
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.t=b.dataset.t;for(const c of $('chips').children)c.setAttribute('aria-pressed',c===b);list();S.t&&shown.length?fit():home()};
-$('q').oninput=e=>{S.q=e.target.value;list()};
+$('area').onchange=e=>{S.a=e.target.value;list()};$('q').oninput=e=>{S.q=e.target.value;list()};
 for(const k of['when','day','hour'])$(k).onchange=e=>{S[k]=e.target.value;$('plan').hidden=S.when!=='plan';card();list()};
 $('list').onclick=$('card').onclick=e=>{const b=e.target.closest('[data-p],[data-f],[data-r],[data-a]');if(!b)return;const x=b.dataset;if(x.r){R=[x.r];upd();scrollTo(0,0)}else if(x.a){R=R.includes(x.a)?R.filter(i=>i!==x.a):[...R,x.a];upd()}else if(x.f)keep(x.f);else pick(x.p,1)};
 $('stops').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{up,del}=b.dataset;if(up)[R[up-1],R[up]]=[R[up],R[up-1]];else R.splice(+del,1);upd()};
 $('from').onchange=e=>{from=e.target.value;plan(1)};$('back').checked=back;$('back').onchange=e=>{back=e.target.checked;put('hakuba-back',back);plan(1)};$('clear').onclick=()=>{R=[];upd()};
-$('reset').onclick=()=>{S={...S,t:'',q:'',when:''};$('q').value='';$('when').value='';$('plan').hidden=true;chips();card();list();home()};
-$('peek').onclick=()=>$('card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('d2').onclick=()=>mode(false);$('d3').onclick=()=>mode(true);$('ec').onclick=()=>map&&map.flyTo({...cam(),center:[137.8431,36.6907],zoom:15.7,duration:1200});$('dl').onclick=download;
+$('reset').onclick=()=>{S={...S,a:'',t:'',q:'',when:''};$('area').value='';$('q').value='';$('when').value='';$('plan').hidden=true;chips();card();list();home()};
+$('peek').onclick=()=>$('card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('d2').onclick=()=>mode(false);$('d3').onclick=()=>mode(true);$('ec').onclick=()=>map&&map.flyTo({...cam(),center:[137.8431,36.6910],zoom:16,duration:1200});$('dl').onclick=download;
 {let ev=null;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 $('inst').hidden=app;$('how').textContent=ios?'Installeer als app: tik in Safari op het deel-icoon en kies Zet op beginscherm. Download daarna de kaart in de geïnstalleerde app.':'Installeer als app via het menu van je browser: App installeren of Toevoegen aan startscherm.';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('add').hidden=false;$('how').textContent='Zet Hakuba kaart als app op je telefoon.'});addEventListener('appinstalled',()=>$('inst').hidden=true);$('add').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;$('add').hidden=true}}
