@@ -95,6 +95,16 @@ section p a{color:inherit;text-underline-offset:3px}.trips.taxi li{grid-template
 #nu{display:flex;flex-direction:column}
 .lst{list-style:none;margin:12px 0 0;padding:0}.lst>li{border-top:1px solid var(--line)}.lst .row{width:100%;padding:10px 0}.lst .row>span:last-child{text-align:right;font-weight:600;font-size:15px}.lst .row small{display:block}
 .lst .t{font:800 21px/1.2 var(--mincho)}.lst .row.b{grid-template-columns:62px minmax(0,1fr) auto}
+body.nav{overflow:hidden}#frame.rijd{position:fixed;inset:0;z-index:40;margin:0;border:0;border-radius:0}#frame.rijd #map{height:100%;min-height:0}#frame.rijd :is(.seg,#peek,.maplibregl-ctrl-top-right){display:none}#frame.rijd .maplibregl-ctrl-bottom-right{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#ni{position:absolute;inset:0;z-index:8;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}#ni>*{pointer-events:auto}
+#nb1{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;color:#fff9ee;background:linear-gradient(#22396a,#14264a);box-shadow:0 -4px 0 #b93220 inset,0 8px 18px rgb(6 14 34/.45)}
+#nb1 i svg{width:60px;height:60px;stroke-width:2.6}#nb1 strong{display:block;font:800 32px/1.1 var(--mincho)}#nb1 b{display:block;font-size:20px;line-height:1.3;margin-top:3px}#nb1 small{display:block;font-size:15px;color:#c3cde0}
+#nf{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(var(--card),var(--card2));box-shadow:0 -4px 14px rgb(6 14 34/.35)}#nv1 strong{display:block;font:800 25px/1.15 var(--mincho)}#nv1 small{font-size:14px;color:var(--soft)}
+#nf .act,#nm1 .act{margin:0}#nm1{margin:auto 16px 16px;padding:16px;border-radius:4px;background:linear-gradient(160deg,var(--card),var(--card2));box-shadow:var(--up)}#nm1 .act{margin-top:14px}
+#nc{align-self:center;margin:auto 0 18px;min-height:48px;padding:0 20px;border:0;border-radius:4px;font-weight:700;color:#fff;background:linear-gradient(#3a5c8c,#213c69);box-shadow:0 0 0 1px #14264a,0 5px 0 #0c1933}
+.wijs{width:44px;height:44px;filter:drop-shadow(0 2px 4px rgb(0 0 0/.5))}
+#stap ol{list-style:none;margin:0;padding:0}#stap li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}#stap i svg{width:28px;height:28px}#stap small{display:block;color:var(--soft);font-size:14px}#stap li>span:last-child{font-weight:600}
+.rb{display:flex;gap:12px;margin-bottom:24px}.rb #rbar{flex:1;margin:0!important}.rb .act{margin:0}.rb .act button{height:100%}
 .big{width:100%;min-height:56px;margin-top:14px;border:0;border-radius:4px;font-weight:700;font-size:18px;color:#fff;text-shadow:0 1px 1px rgb(20 0 0/.5);background:linear-gradient(#cf412d,#a92a1a);box-shadow:0 0 0 1px #7f1d10,0 5px 0 #6f170c}.big:active{transform:translateY(3px)}
 .warn{margin-top:14px;padding:10px 12px;border-radius:4px;font-weight:600;color:#17233d;background:#f2cf7a}
 .sub{font:800 19px/1.3 var(--mincho);margin-top:20px}.tools label{font-weight:600;font-size:15px}.tools label>select,.tools label>input{margin-top:5px}
@@ -132,8 +142,8 @@ dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
 </div>
 <div data-tab="kaart plekken" hidden><div id="chips" role="group" aria-label="Type"></div></div>
 <div data-tab="kaart" hidden>
-<div id="frame"><div id="map" aria-label="Kaart van Hakuba"></div><button id="peek" aria-label="Meer over deze plek"></button><div class="seg rc" role="group" aria-label="Weergave"><button id="d2">2D</button><button id="d3">3D</button><button id="ec">Echoland</button></div></div>
-<a id="rbar" href="#route" hidden style="background:linear-gradient(160deg,var(--card),var(--card2));border-radius:4px;box-shadow:var(--up);margin-bottom:24px"><span id="rs"></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+<div id="frame"><div id="map" aria-label="Kaart van Hakuba"></div><button id="peek" aria-label="Meer over deze plek"></button><div class="seg rc" role="group" aria-label="Weergave"><button id="d2">2D</button><button id="d3">3D</button><button id="ec">Echoland</button></div><div id="ni" hidden><div id="nb1" aria-live="polite"></div><div id="nm1" hidden></div><button id="nc" hidden>Volg mij weer</button><div id="nf"><div id="nv1"></div><div class="act"><button id="ns"></button></div><div class="act"><button class="go" data-stop>Stop</button></div></div></div></div>
+<div class="rb" id="rbw" hidden><a id="rbar" href="#route" hidden style="background:linear-gradient(160deg,var(--card),var(--card2));border-radius:4px;box-shadow:var(--up);margin-bottom:24px"><span id="rs"></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a><div class="act"><button class="go" data-nav>Start</button></div></div>
 <section id="card" aria-live="polite"></section>
 </div>
 <div data-tab="plekken" hidden>
@@ -145,7 +155,7 @@ dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
 <div data-tab="route" hidden>
 <section><h2 data-k="道">Looproute</h2>
 <p id="none" style="margin-top:10px">Nog geen route. Kies een plek op de kaart of in de lijst en tik op Route hierheen.</p>
-<div id="route" hidden><div style="margin-top:14px"><select id="from" aria-label="Startpunt"><option value="hotel">Start: hotel</option><option value="me">Start: mijn locatie</option></select></div><ol id="stops"></ol><label class="ck"><input type="checkbox" id="back"> Terug naar het hotel</label><p id="sum" aria-live="polite"></p><div class="act"><a class="go" href="#kaart">Toon op kaart</a><a id="gm" target="_blank" rel="noopener">Open in Google Maps</a><button id="clear">Wis route</button></div></div></section>
+<div id="route" hidden><div style="margin-top:14px"><select id="from" aria-label="Startpunt"><option value="hotel">Start: hotel</option><option value="me">Start: mijn locatie</option></select></div><ol id="stops"></ol><label class="ck"><input type="checkbox" id="back"> Terug naar het hotel</label><p id="sum" aria-live="polite"></p><div class="act"><button class="go" data-nav>Start navigatie</button><a class="alt" href="#kaart">Toon op kaart</a><a id="gm" target="_blank" rel="noopener">Open in Google Maps</a><button id="clear">Wis route</button></div><details id="stap" class="all" hidden style="margin-top:14px"><summary>Alle bochten</summary><ol></ol></details></div></section>
 <p class="kl">Routes volgen straten en paden, maar weten niet welke in de winter geruimd zijn. In sneeuw loop je langzamer dan de aangegeven tijd.</p>
 </div>
 <div data-tab="bus" hidden>
@@ -167,7 +177,7 @@ dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
 <div data-tab="offline" hidden>
 <section><h2 data-k="蔵">Kaart offline</h2><p id="os" style="margin-top:10px"></p><div id="pb" hidden><i></i></div><div class="act"><button id="dl" class="go">Download kaart</button></div></section>
 <section id="inst"><img src="icon-192.png" alt=""><div><p id="how"></p><div class="act"><button id="add" class="alt" hidden>Installeer app</button></div></div></section>
-<section><h2 data-k="記">Goed om te weten</h2><p style="margin-top:10px">Zonder internet werken de kaart in 2D en 3D, alle plekken met tijden en telefoonnummers, het busschema, jullie lijst, de avondplanner, de Japanse kaartjes en routes die je eerder hebt berekend. Nieuwe routes en online reserveren hebben internet nodig.</p><p class="kl">Afstanden in de lijst zijn hemelsbreed. "Nu" rekent met de tijd in Japan. Grijze iconen zijn plekken die nu dicht zijn.</p><p class="kl">Plaatsgegevens en gebruikelijke openingstijden: Google Maps, 26 december 2026. Controleer tijden op de dag zelf. Reserveren gaat via de site van de zaak of een boekingssite.</p><p class="kl">Kaart: OpenFreeMap, © OpenMapTiles, gegevens van OpenStreetMap. Hoogte: Mapzen Terrain Tiles via AWS, met gegevens van onder andere JAXA, SRTM en GMTED. Looproutes: OSRM via FOSSGIS.</p></section>
+<section><h2 data-k="記">Goed om te weten</h2><p style="margin-top:10px">Zonder internet werken de kaart in 2D en 3D, alle plekken met tijden en telefoonnummers, het busschema, jullie lijst, de avondplanner, de Japanse kaartjes en routes die je eerder hebt berekend. Nieuwe routes, een route aanpassen onderweg en online reserveren hebben internet nodig.</p><p class="kl">Afstanden in de lijst zijn hemelsbreed. "Nu" rekent met de tijd in Japan. Grijze iconen zijn plekken die nu dicht zijn.</p><p class="kl">Plaatsgegevens en gebruikelijke openingstijden: Google Maps, 26 december 2026. Controleer tijden op de dag zelf. Reserveren gaat via de site van de zaak of een boekingssite.</p><p class="kl">Kaart: OpenFreeMap, © OpenMapTiles, gegevens van OpenStreetMap. Hoogte: Mapzen Terrain Tiles via AWS, met gegevens van onder andere JAXA, SRTM en GMTED. Looproutes: OSRM via FOSSGIS.</p></section>
 </div>
 </main>
 <dialog id="zd" aria-labelledby="zl"><p id="zl"></p><p id="zj" lang="ja"></p><p id="zr" style="font-size:17px"></p><p id="zt" class="kl"></p><div class="act"><button class="alt" id="zs">Spreek uit</button><button id="zx">Sluit</button></div></dialog>
@@ -418,6 +428,7 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return
 let fav=get('hakuba-fav',[]),R=get('hakuba-route',[]).filter(i=>P.some(p=>p.p===i)),back=get('hakuba-back',false),from='hotel',me=null,marks={},seq=0,geo=null;
 const buurt=p=>p.la<36.694&&p.la>36.685&&p.lo<137.85&&p.lo>137.838?'echo':p.la>36.7045&&p.la<36.715&&p.lo<137.842?'wad':p.la>36.683&&p.la<36.704&&p.lo>=137.849&&p.lo<137.87?'sta':p.la>=36.694&&p.la<36.706&&p.lo<137.849?'happo':'';
 let S={a:'',t:'',q:'',when:'',day:'1',hour:'1140',sel:H.p},shown=P,threeD=get('hakuba-3d',true);
+const af=(a,b)=>Math.hypot((a.la-b.la)*111000,(a.lo-b.lo)*89200);
 const find=i=>P.find(p=>p.p===i)||H;
 const at=()=>S.when==='plan'?(+S.hour>=1440?[(+S.day+1)%7,+S.hour-1440]:[+S.day,+S.hour]):nowJ();
 const stat=p=>{if(p.p.startsWith('halte'))return['meta',walk(p.m)+' min lopen'];const o=isOpen(p,...at()),pl=S.when==='plan';if(p.n==='Happo Bus Terminal')return o?['open','Infobalie open']:['meta','Infobalie dicht'];return o===null?['meta','Tijden onbekend']:o?['open',pl?'Dan open':'Nu open']:['shut',pl?'Dan dicht':'Nu dicht']};
@@ -426,7 +437,7 @@ const maps=p=>p.p.startsWith('halte')?`https://www.google.com/maps/search/?api=1
 /* tabbladen */
 const TABS=['nu','kaart','plekken','avond','bus','route','offline','lijst','zinnen'],OUD={route:'kaart',offline:'nu',zinnen:'nu',lijst:'plekken'};
 let geboot=false;
-const tab=()=>{const h=location.hash.slice(1),t=h==='taxi'?'bus':h.startsWith('lijst=')?'lijst':TABS.includes(h)?h:'nu';document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=!e.dataset.tab.split(' ').includes(t));document.querySelectorAll('#nav a').forEach(e=>e.hash==='#'+(OUD[t]||t)?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));if(t==='kaart'){if(!geboot){geboot=true;boot();mode(threeD,false);draw()}else if(map)map.resize()}if(h.startsWith('lijst='))ontvang(h.slice(6));if(t==='nu')nuScherm();if(t==='lijst')lijst()};
+const tab=()=>{const h=location.hash.slice(1),t=h==='taxi'?'bus':h.startsWith('lijst=')?'lijst':TABS.includes(h)?h:'nu';document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=!e.dataset.tab.split(' ').includes(t));document.querySelectorAll('#nav a').forEach(e=>e.hash==='#'+(OUD[t]||t)?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));if(NV&&t!=='kaart')navStop();if(t==='kaart'){if(!geboot){geboot=true;boot();mode(threeD,false);draw()}else if(map)map.resize()}if(h.startsWith('lijst='))ontvang(h.slice(6));if(t==='nu')nuScherm();if(t==='lijst')lijst()};
 const go=t=>{if(location.hash!=='#'+t)location.hash=t;tab()};
 const naarTaxi=()=>{if(location.hash==='#taxi')$('taxi').scrollIntoView()};addEventListener('hashchange',()=>{tab();scrollTo(0,0);naarTaxi()});addEventListener('click',e=>{const a=e.target.closest('a[href="#taxi"]');if(a&&location.hash==='#taxi'){e.preventDefault();naarTaxi()}});addEventListener('load',naarTaxi);
 
@@ -479,7 +490,7 @@ const box=c=>{const b=new maplibregl.LngLatBounds();c.forEach(x=>b.extend(x));re
 const fitTo=c=>map&&map.fitBounds(box(c),{padding:{top:70,bottom:45,left:45,right:70},maxZoom:16,pitch:threeD?50:0,bearing:map.getBearing(),duration:900});
 const fit=()=>fitTo([H,...(S.t==='bus'?shown.filter(p=>p.m<900):shown)].map(p=>[p.lo,p.la]));
 const draw=()=>{if(!map)return;for(const k in marks)marks[k].remove();marks={};
- for(const p of[H,...shown,...P.filter(p=>!shown.includes(p)&&(R.includes(p.p)||p.p===S.sel))]){const n=R.indexOf(p.p),e=document.createElement('button');e.className='pin '+(p===H?'hotel ':p.t==='bus'?'halte ':isOpen(p,...at())===false?'closed ':'')+(p.p===S.sel?'sel':'');e.setAttribute('aria-label',p.n);e.innerHTML=`<span>${ic(p.t)}</span><b>${esc(p.n)}</b>${n>=0?`<em>${n+1}</em>`:''}`;e.onclick=x=>{x.stopPropagation();if(e.grp&&map.getZoom()<17.5)map.easeTo({center:mid(e.grp),zoom:Math.min(18,map.getZoom()+1.6),duration:700});else pick(p.p)};
+ for(const p of NV?[H,...R.map(find)].filter((p,i,a)=>a.indexOf(p)===i):[H,...shown,...P.filter(p=>!shown.includes(p)&&(R.includes(p.p)||p.p===S.sel))]){const n=R.indexOf(p.p),e=document.createElement('button');e.className='pin '+(p===H?'hotel ':p.t==='bus'?'halte ':isOpen(p,...at())===false?'closed ':'')+(p.p===S.sel?'sel':'');e.setAttribute('aria-label',p.n);e.innerHTML=`<span>${ic(p.t)}</span><b>${esc(p.n)}</b>${n>=0?`<em>${n+1}</em>`:''}`;e.onclick=x=>{x.stopPropagation();if(e.grp&&map.getZoom()<17.5)map.easeTo({center:mid(e.grp),zoom:Math.min(18,map.getZoom()+1.6),duration:700});else pick(p.p)};
  marks[p.p]=new maplibregl.Marker({element:e,opacityWhenCovered:'.35'}).setLngLat([p.lo,p.la]).addTo(map)}group()};
 const mid=g=>[g.reduce((a,p)=>a+p.lo,0)/g.length,g.reduce((a,p)=>a+p.la,0)/g.length];
 /* iconen die elkaar raken worden een icoon met een teller; tikken zoomt in */
@@ -502,18 +513,74 @@ const rij=p=>{const[c,t]=stat(p),f=fav.includes(p.p);return`<li><button class="r
 $('list').innerHTML=shown.map(rij).join('');draw()};
 const pick=(id,fly)=>{S.sel=id;const p=find(id);if(fly){go('kaart');scrollTo(0,0);map&&map.flyTo({center:[p.lo,p.la],zoom:Math.max(map.getZoom(),15.5),duration:900})}card();draw()};
 
+/* navigatie: bocht voor bocht. RT = laatst berekende route, NV = lopende navigatie */
+let RT=null,NV=null,stem=get('hakuba-stem',true);
+const MOD={left:'linksaf',right:'rechtsaf','slight left':'schuin linksaf','slight right':'schuin rechtsaf','sharp left':'scherp linksaf','sharp right':'scherp rechtsaf',straight:'rechtdoor',uturn:'keer om'};
+const cap=t=>t[0].toUpperCase()+t.slice(1),ijk=(a,b)=>Math.hypot((a[1]-b[1])*111000,(a[0]-b[0])*89200);
+const maakRoute=(q,doel)=>{const c=q.geometry.coordinates,k=[0];for(let i=1;i<c.length;i++)k.push(k[i-1]+ijk(c[i-1],c[i]));
+const M=[];let at=0;q.legs.forEach((l,li)=>(l.steps||[]).forEach(st=>{const m=st.maneuver;let best=at,bd=1e9;for(let i=at;i<c.length;i++){const d=ijk(c[i],m.location);if(d<bd-.01){bd=d;best=i}if(bd<.5)break}at=best;
+if(m.type==='depart')return;if(m.type==='arrive'){M.push({k:li===q.legs.length-1?k[k.length-1]:k[at],stop:li,mod:m.modifier,n:doel[li].n,p:doel[li]});return}
+if((m.modifier||'straight')==='straight'&&!/roundabout|rotary/.test(m.type))return;M.push({k:k[at],type:m.type,mod:m.modifier,ex:m.exit,n:st.name||''})}));
+return{c,k,M,len:k[k.length-1],dur:q.duration,doel}};
+const zeg=m=>'stop'in m?(m.p===H?'Hotel':m.n):/roundabout|rotary/.test(m.type)?'Rotonde, afslag '+(m.ex||1):/fork/.test(m.type)?'Houd '+(/left/.test(m.mod)?'links':'rechts')+' aan':(m.type==='end of road'?'Einde weg, ':'')+(MOD[m.mod]||'rechtdoor');
+const pijl=m=>{const f='stop'in m,q=m.mod||'straight',d=f?'M6 21V4h11l-2 4 2 4H6':q==='uturn'?'M7 21V9a5 5 0 0 1 10 0v7M12.500 12l4.500 5 4.500-5':/^(left|right)$/.test(q)?'M7 21v-8a4 4 0 0 1 4-4h8M14 4l5 5-5 5':'M12 21V4M6 10l6-6 6 6',t=f||q==='uturn'?'':q==='left'?'transform="matrix(-1 0 0 1 24 0)"':q==='right'?'':`transform="rotate(${{'slight left':-45,'slight right':45,'sharp left':-135,'sharp right':135}[q]||0} 12 12)"`;return`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path ${t} d="${d}"/></svg>`};
+const meter=d=>d<15?'Nu':d<100?Math.round(d/5)*5+' m':d<950?Math.round(d/10)*10+' m':dist(d);
+const stappen=()=>{const e=$('stap');e.hidden=!RT?.M.length;if(e.hidden)return;let v=0;e.querySelector('ol').innerHTML=RT.M.map(m=>{const d=m.k-v;v=m.k;return`<li><i>${pijl(m)}</i><span><strong>${esc(cap(zeg(m)))}</strong>${m.n&&!('stop'in m)?`<small>${esc(m.n)}</small>`:''}</span><span>${dist(Math.max(10,d))}</span></li>`}).join('')};
+const routeUrl=a=>'https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+a.map(p=>p.lo.toFixed(5)+','+p.la.toFixed(5)).join(';')+'?overview=full&geometries=geojson&steps=true';
+
+/* plek op de lijn; zoekt eerst rond de voortgang, zodat heen- en terugweg niet door elkaar lopen */
+const opLijn=(r,p,v)=>{let b={d:1e9,s:1e9,k:0};for(let i=0;i<r.c.length-1;i++){const[x1,y1]=r.c[i],[x2,y2]=r.c[i+1],ax=(x2-x1)*89200,ay=(y2-y1)*111000,L=ax*ax+ay*ay,t=L?Math.max(0,Math.min(1,((p.lo-x1)*89200*ax+(p.la-y1)*111000*ay)/L)):0,q=[x1+(x2-x1)*t,y1+(y2-y1)*t],d=ijk(q,[p.lo,p.la]),k=r.k[i]+(r.k[i+1]-r.k[i])*t,s=d+(k<v-25?(v-25-k)*.25:k>v+80?(k-v-80)*.25:0);if(s<b.s)b={d,s,k,q,i,b:(Math.atan2(ax,ay)*180/Math.PI+360)%360}}return b};
+const praat=t=>{if(!stem||!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='nl-NL';speechSynthesis.cancel();speechSynthesis.speak(u)};
+const wakker=async()=>{try{if(NV&&document.visibilityState==='visible')NV.wake=await navigator.wakeLock.request('screen')}catch{}};
+document.addEventListener('visibilitychange',()=>{if(NV&&document.visibilityState==='visible')wakker()});
+const banner=(i,a,b,x='')=>{const h=`<i>${i}</i><span><strong>${a}</strong><b>${b}</b>${x?`<small>${x}</small>`:''}</span>`;if($('nb1').dataset.h!==h){$('nb1').dataset.h=h;$('nb1').innerHTML=h}};
+const zoekI='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>';
+const navOpen=()=>{NV={v:0,done:0,volg:true,af:0,laatst:0,gezegd:{},r:null};document.body.classList.add('nav');$('frame').classList.add('rijd');$('ni').hidden=false;$('nm1').hidden=true;$('nv1').innerHTML='';banner(zoekI,'Locatie zoeken','Even geduld');knopStem();go('kaart');map&&map.resize();draw();wakker()};
+const navStop=()=>{if(!NV)return;const n=NV;NV=null;clearInterval(n.sim);navigator.geolocation?.clearWatch?.(n.w);n.wake?.release?.().catch(()=>{});if('speechSynthesis'in window)speechSynthesis.cancel();document.body.classList.remove('nav');$('frame').classList.remove('rijd');$('ni').hidden=true;pijlM?.remove();pijlM=null;if(map){map.resize();map.setPadding({top:0,bottom:0,left:0,right:0})}draw();if(R.length){plan(1)}else home()};
+let pijlM=null;
+const zetMij=(q,b)=>{if(!map)return;if(!pijlM){const e=document.createElement('div');e.className='wijs';e.innerHTML='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 6l10 25-10-6-10 6z" fill="#0a6cff"/></svg>';pijlM=new maplibregl.Marker({element:e,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat(q).addTo(map)}pijlM.setLngLat(q).setRotation(b)};
+const volg=(q,b,rest)=>{if(!map||!NV.volg)return;const h=$('map').clientHeight;map.easeTo({center:q,bearing:b,pitch:50,zoom:rest<120?17.8:17.1,padding:{top:Math.round(h*.42),bottom:90,left:0,right:0},duration:900,easing:t=>t})};
+const nieuw=async(p,eerste)=>{const n=NV,rest=R.slice(n.done).map(find).concat(back?[H]:[]);n.bezig=true;n.laatst=Date.now();try{const j=await(await grab(routeUrl([p,...rest]))).json();if(NV!==n)return;if(j.code!=='Ok')throw 0;n.r=maakRoute(j.routes[0],rest);n.basis=n.done;n.v=0;n.af=0;n.gezegd={};line(j.routes[0].geometry);if(!eerste)praat('Route aangepast.');return true}
+catch{if(NV!==n)return;if(eerste&&RT){const b=opLijn(RT,p,0);if(b.d<80){n.r=RT;n.basis=0;n.v=b.k;return true}}return false}finally{n.bezig=false}};
+/* een nieuwe positie, van gps of proefrit */
+const stap=async(p,koers,nauw=10)=>{const n=NV;if(!n)return;n.p=p;if(!n.r){if(n.bezig)return;const ok=await nieuw(p,true);if(NV!==n)return;if(!ok){banner(zoekI,'Geen route',navigator.onLine?'Berekenen lukte niet, we proberen het zo weer':'Geen internet. Loop naar de lijn of zoek wifi');return}}
+const r=n.r,b=opLijn(r,p,n.v),grens=Math.max(35,nauw*1.3);
+if(b.d>grens){n.af++;const kr=koers??n.b??0;zetMij([p.lo,p.la],kr);volg([p.lo,p.la],kr,99);if(n.af>=3){banner(zoekI,'Van de route af',navigator.onLine?'Nieuwe route zoeken…':`De route ligt op ${meter(b.d)}. Loop terug naar de rode lijn.`);if(!n.sim&&navigator.onLine&&!n.bezig&&Date.now()-n.laatst>12000)await nieuw(p)}return}
+n.af=0;n.v=Math.max(b.k,n.v-15);const kr=n.b=b.b;zetMij(b.q,kr);line({type:'LineString',coordinates:[b.q,...r.c.slice(b.i+1)]});
+const over=r.len-b.k;
+for(const m of r.M)if('stop'in m&&n.basis+m.stop>=n.done&&m.k-b.k<18){n.done=n.basis+m.stop+1;const laatste=m===r.M[r.M.length-1];praat(laatste?'Je bent er. '+(m.p===H?'Het hotel.':''):'Tussenstop bereikt.');n.klaar=laatste;n.bij=m;n.tot=Date.now()+8000}
+if(n.klaar){banner(pijl(n.bij),'Je bent er',esc(n.bij.p===H?'Hotel Hosonokan':n.bij.n),/left/.test(n.bij.mod||'')?'Het ligt links van je':/right/.test(n.bij.mod||'')?'Het ligt rechts van je':'');$('nv1').innerHTML='<strong>Aangekomen</strong>';volg(b.q,kr,50);clearInterval(n.sim);return}
+const i=r.M.findIndex(m=>m.k>b.k+6&&!('stop'in m&&n.basis+m.stop<n.done)),m=r.M[i]||r.M[r.M.length-1],d=m.k-b.k,na=r.M[i+1],t=zeg(m);
+if(n.bij&&Date.now()<n.tot)banner(pijl(n.bij),'Tussenstop bereikt',esc(n.bij.n),'Loop door voor de volgende stop');
+else banner(pijl(m),d<15&&!('stop'in m)?'Nu':'Over '+meter(Math.max(d,15)),esc(cap(t)),[m.n&&!('stop'in m)?esc(m.n):'',na&&na.k-m.k<45?'daarna '+esc('stop'in na?'ben je er':zeg(na)):''].filter(Boolean).join(', '));
+const key=m.k.toFixed(0),g=n.gezegd[key]||0,lat='stop'in m?'bereik je '+(m.p===H?'het hotel':'je bestemming'):t;
+if(d<22&&g<2&&!('stop'in m)){n.gezegd[key]=2;praat('Nu '+t)}else if(!g){n.gezegd[key]=1;if(d>=22)praat(`Over ${d<950?Math.round(d/10)*10+' meter':dist(d).replace('km','kilometer')} ${lat}`)}
+const s=over/r.len*r.dur;$('nv1').innerHTML=`<strong>${time(s)}</strong><small>${dist(over)}, ${n.sim?'proefrit':'aankomst '+clock((nowJ()[1]+Math.round(s/60))%1440)}</small>`;volg(b.q,kr,d)};
+const knopStem=()=>{$('ns').textContent=stem?'Stem aan':'Stem uit';$('ns').setAttribute('aria-pressed',stem)};
+const proef=()=>{const n=NV,r=RT;if(!r)return navStop();n.r=r;n.basis=0;$('nm1').hidden=true;let k=0;const f=()=>{k=Math.min(r.len,k+9);let i=r.k.findIndex(x=>x>=k);if(i<1)i=1;const t=(k-r.k[i-1])/((r.k[i]-r.k[i-1])||1),a=r.c[i-1],b=r.c[i];stap({lo:a[0]+(b[0]-a[0])*t,la:a[1]+(b[1]-a[1])*t})};n.sim=setInterval(f,1000);f()};
+const melding=(t,p)=>{const e=$('nm1');e.hidden=false;e.innerHTML=`<p>${t}</p><div class="act">${p&&RT?'<button class="go" data-proef>Bekijk proefrit</button>':''}<button data-stop>Sluit</button></div>`};
+const navStart=()=>{if(!R.length)return;navOpen();const n=NV;if(stem&&'speechSynthesis'in window)praat('Navigatie gestart.');const no=()=>{if(NV===n&&!n.p){banner(zoekI,'Geen locatie','Navigeren kan nu niet');melding('Je locatie is niet beschikbaar. Zet locatie aan op je telefoon en sta die toe in je browser.',1)}};
+if(!navigator.geolocation)return no();
+n.w=navigator.geolocation.watchPosition(g=>{if(NV!==n||n.sim)return;const p={la:g.coords.latitude,lo:g.coords.longitude};me=p;if(!n.r&&af(p,H)>25000){navigator.geolocation.clearWatch(n.w);banner(zoekI,'Niet in Hakuba','Navigeren kan pas als je er bent');melding('Je bent nu niet in Hakuba. Je kunt de route wel als proefrit bekijken: de pijl loopt dan versneld vanaf het startpunt.',1);return}
+if(g.coords.accuracy>120&&!n.r){banner(zoekI,'Locatie nog onnauwkeurig','Ga naar buiten of wacht even');return}
+stap(p,g.coords.speed>.7&&g.coords.heading>=0?g.coords.heading:null,g.coords.accuracy)},e=>{if(e.code===1||!n.p)no()},{enableHighAccuracy:true,timeout:20000,maximumAge:1000})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nav],[data-proef],[data-stop]');if(!b)return;if('nav'in b.dataset){e.preventDefault();navStart()}else if('proef'in b.dataset)proef();else navStop()});
+$('ns').onclick=()=>{stem=!stem;put('hakuba-stem',stem);knopStem();if(!stem&&'speechSynthesis'in window)speechSynthesis.cancel();else praat('Stem aan.')};
+$('nc').onclick=()=>{if(!NV)return;NV.volg=true;$('nc').hidden=true;if(NV.p&&NV.r){const b=opLijn(NV.r,NV.p,NV.v);volg(NV.af?[NV.p.lo,NV.p.la]:b.q,b.b,50)}};
+for(const ev of['pointerdown','wheel'])$('map').addEventListener(ev,()=>{if(NV&&NV.volg){NV.volg=false;map&&map.stop();$('nc').hidden=false}},{passive:true});
+
 /* route */
 const time=s=>{const m=Math.max(1,Math.round(s/60));return m<60?m+' min':Math.floor(m/60)+' u '+m%60+' min'},say=t=>{$('sum').textContent=t;$('rs').textContent=t};
 const line=g=>{geo=g?{type:'Feature',properties:{},geometry:g}:null;const s=map&&map.getSource('route');if(s)s.setData(geo||{type:'FeatureCollection',features:[]})};
-const plan=async show=>{const id=++seq,any=!!R.length;$('route').hidden=!any;$('none').hidden=any;$('rbar').hidden=!any;const nv=document.querySelector('#nav a[href="#kaart"]');nv.querySelector('em')?.remove();if(any)nv.insertAdjacentHTML('beforeend',`<em>${R.length}</em>`);line(null);if(!any)return;
+const plan=async show=>{if(NV)return;const id=++seq,any=!!R.length;$('route').hidden=!any;$('none').hidden=any;$('rbar').hidden=$('rbw').hidden=!any;RT=null;stappen();const nv=document.querySelector('#nav a[href="#kaart"]');nv.querySelector('em')?.remove();if(any)nv.insertAdjacentHTML('beforeend',`<em>${R.length}</em>`);line(null);if(!any)return;
 const stops=R.map(find),rows=legs=>{$('stops').innerHTML=stops.map((p,i)=>`<li><b>${i+1}</b><span>${esc(p.n)}<small>${legs?dist(legs[i].distance)+', '+time(legs[i].duration):''}</small></span><div>${i?`<button data-up="${i}" aria-label="${esc(p.n)} eerder"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>`:''}<button data-del="${i}" aria-label="${esc(p.n)} uit route"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></li>`).join('')};rows();
 if(from==='me'&&!me){say('Je locatie wordt opgezocht…');locate();return}
 const o=from==='me'?me:from==='hotel'?H:find(from),all=[o,...stops,...(back?[H]:[])],c=p=>p.la+','+p.lo,mid=all.slice(1,-1);
 $('gm').href='https://www.google.com/maps/dir/?api=1&travelmode=walking'+(from==='me'?'':'&origin='+c(o))+'&destination='+c(all[all.length-1])+(mid.length?'&waypoints='+encodeURIComponent(mid.map(c).join('|')):'');
 if(from==='me'&&Math.hypot((o.la-H.la)*111,(o.lo-H.lo)*89)>30){say('Je bent nu te ver van Hakuba voor een looproute. Kies het hotel als start.');return}
 say('Route wordt berekend…');
-try{const r=await grab('https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+all.map(p=>p.lo.toFixed(5)+','+p.la.toFixed(5)).join(';')+'?overview=full&geometries=geojson'),j=await r.json();if(id!==seq)return;if(j.code!=='Ok')throw 0;const q=j.routes[0];
-rows(q.legs);say('Totaal '+dist(q.distance)+', ca. '+time(q.duration)+' lopen'+(back?', inclusief terugweg':''));line(q.geometry);if(show)fitTo(q.geometry.coordinates)}
+try{const r=await grab(routeUrl(all)),j=await r.json();if(id!==seq)return;if(j.code!=='Ok')throw 0;const q=j.routes[0];
+rows(q.legs);say('Totaal '+dist(q.distance)+', ca. '+time(q.duration)+' lopen'+(back?', inclusief terugweg':''));line(q.geometry);RT=maakRoute(q,all.slice(1));stappen();if(show&&!NV)fitTo(q.geometry.coordinates)}
 catch{if(id===seq)say(navigator.onLine?'De route kon niet worden berekend. Probeer het opnieuw of open hem in Google Maps.':'Geen internet. Deze route is nog niet eerder berekend.')}};
 let mk=null,watch=null;const locate=fly=>{const no=()=>{$('loc')?.setAttribute('title','Geen toegang tot je locatie');say('Geen toegang tot je locatie. Sta die toe in je browser of start vanaf het hotel.');if(!R.length)alert('Geen toegang tot je locatie. Sta die toe in je browser.')};if(!navigator.geolocation)return no();
 if(watch!==null){if(me&&fly&&map)map.flyTo({center:[me.lo,me.la],zoom:15.5});return}
@@ -591,7 +658,6 @@ $('la').onclick=()=>{const m=$('lp').value.match(/lijst=([\w-]+)/);if(!m)return 
 $('ll').onclick=$('nvl').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pick(b.dataset.p,1);setTimeout(()=>$('nt')?.scrollIntoView(),80)}};
 
 /* breng me terug */
-const af=(a,b)=>Math.hypot((a.la-b.la)*111000,(a.lo-b.lo)*89200);
 const VAN=[['Echoland','halte-echo'],['Gondel van Happo-One','halte-gondel'],['Sakka-piste, Wadano','halte-sakka'],['Station Hakuba',HALT.Station],['Iwatake','halte-iwa'],['Tsugaike','halte-tsu'],['Cortina','halte-cor'],['Goryu','halte-goryu'],['Hakuba47','halte-h47']];
 VAN.forEach(([n,i])=>$('tv').add(new Option('Ik ben bij: '+n,i)));
 let tp=null,tid='';
