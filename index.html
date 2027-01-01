@@ -46,7 +46,7 @@ section h2[data-k]{display:flex;align-items:center;gap:12px}section h2[data-k]::
 #chips button[aria-pressed=true],.rc button[aria-pressed=true],#bd button[aria-pressed=true]{background:var(--tint);box-shadow:var(--in);transform:translateY(3px)}
 #frame{position:relative;border:5px solid var(--card);border-radius:4px;box-shadow:var(--up);margin-bottom:26px}
 #map{height:calc(100vh - 402px);height:calc(100svh - 428px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:300px;background:light-dark(#dfe3e3,#14233f);font:inherit}
-.seg{position:absolute;left:10px;top:10px;z-index:3;display:flex;gap:8px}
+.seg{position:absolute;left:10px;top:10px;z-index:3;display:flex;flex-wrap:wrap;gap:11px 8px;max-width:calc(100% - 72px)}.bron{margin:0 0 6px 6px!important;padding:2px 7px;border-radius:3px;font-size:12px;color:#17233d;background:rgb(255 253 247/.85)}.bron a{color:inherit}
 .maplibregl-ctrl-group{border-radius:4px!important;background:#fbf7ee!important;box-shadow:0 0 0 1px #24375d,0 4px 0 #24375d!important}
 .maplibregl-ctrl-group button{width:42px!important;height:42px!important;display:grid;place-items:center;color:#17233d}
 .pin{width:44px;height:44px;padding:5px;background:none;border:0;cursor:pointer;color:#fff9ee}
@@ -97,7 +97,7 @@ section p a{color:inherit;text-underline-offset:3px}.trips.taxi li{grid-template
 #nu{display:flex;flex-direction:column}
 .lst{list-style:none;margin:12px 0 0;padding:0}.lst>li{border-top:1px solid var(--line)}.lst .row{width:100%;padding:10px 0}.lst .row>span:last-child{text-align:right;font-weight:600;font-size:15px}.lst .row small{display:block}
 .lst .t{font:800 21px/1.2 var(--mincho)}.lst .row.b{grid-template-columns:62px minmax(0,1fr) auto}
-body.nav{overflow:hidden}#frame.rijd{position:fixed;inset:0;z-index:40;margin:0;border:0;border-radius:0}#frame.rijd #map{height:100%;min-height:0}#frame.rijd :is(.seg,#peek,.maplibregl-ctrl-top-right){display:none}#frame.rijd .maplibregl-ctrl-bottom-right{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body.nav{overflow:hidden}#frame.rijd{position:fixed;inset:0;z-index:40;margin:0;border:0;border-radius:0}#frame.rijd #map{height:100%;min-height:0}#frame.rijd :is(.seg,#peek,.maplibregl-ctrl-top-right){display:none}#frame.rijd :is(.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left){bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #ni{position:absolute;inset:0;z-index:8;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}#ni>*{pointer-events:auto}
 #nb1{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;color:#fff9ee;background:linear-gradient(#22396a,#14264a);box-shadow:0 -4px 0 #b93220 inset,0 8px 18px rgb(6 14 34/.45)}
 #nb1 i svg{width:60px;height:60px;stroke-width:2.6}#nb1 strong{display:block;font:800 32px/1.1 var(--mincho)}#nb1 b{display:block;font-size:20px;line-height:1.3;margin-top:3px}#nb1 small{display:block;font-size:15px;color:#c3cde0}
@@ -155,7 +155,7 @@ dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
 </div>
 <div data-tab="kaart plekken" hidden><div id="chips" role="group" aria-label="Type"></div></div>
 <div data-tab="kaart" hidden>
-<div id="frame"><div id="map" aria-label="Kaart van Hakuba"></div><button id="peek" aria-label="Meer over deze plek"></button><div class="seg rc" role="group" aria-label="Weergave"><button id="d2">2D</button><button id="d3">3D</button><button id="ec">Echoland</button></div><div id="ni" hidden><div id="nb1" aria-live="polite"></div><div id="nm1" hidden></div><button id="nc" hidden>Volg mij weer</button><div id="nf"><div id="nv1"></div><div class="act"><button id="ns"></button></div><div class="act"><button class="go" data-stop>Stop</button></div></div></div></div>
+<div id="frame"><div id="map" aria-label="Kaart van Hakuba"></div><button id="peek" aria-label="Meer over deze plek"></button><div class="seg rc" role="group" aria-label="Weergave"><button id="d2">2D</button><button id="d3">3D</button><button id="sat">Satelliet</button><button id="ec">Echoland</button></div><div id="ni" hidden><div id="nb1" aria-live="polite"></div><div id="nm1" hidden></div><button id="nc" hidden>Volg mij weer</button><div id="nf"><div id="nv1"></div><div class="act"><button id="ns"></button></div><div class="act"><button class="go" data-stop>Stop</button></div></div></div></div>
 <div class="rb" id="rbw" hidden><a id="rbar" href="#route" hidden style="background:linear-gradient(160deg,var(--card),var(--card2));border-radius:4px;box-shadow:var(--up);margin-bottom:24px"><span id="rs"></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a><div class="act"><button class="go" data-nav>Start</button></div></div>
 <section id="card" aria-live="polite"></section>
 </div>
@@ -188,9 +188,9 @@ dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
 <p class="kl" style="margin-top:16px">Winterdienst 2026-27, overgenomen op 27 december 2026. Bussen kunnen door sneeuw en drukte later zijn of uitvallen; de borden bij de halte gaan voor.</p></section>
 </div>
 <div data-tab="offline" hidden>
-<section><h2 data-k="蔵">Kaart offline</h2><p id="os" style="margin-top:10px"></p><div id="pb" hidden><i></i></div><div class="act"><button id="dl" class="go">Download kaart</button></div></section>
+<section><h2 data-k="蔵">Kaart offline</h2><p id="os" style="margin-top:10px"></p><div id="pb" hidden><i></i></div><div class="act"><button id="dl" class="go">Download kaart</button></div><p style="margin-top:22px"><strong>Satelliet</strong></p><p id="fs" aria-live="polite">Luchtfoto's van Happo tot Echoland en het station, ook zonder internet. Download eerst de kaart hierboven.</p><div class="act"><button id="ds">Download luchtfoto's</button></div></section>
 <section id="inst"><img src="icon-192.png" alt=""><div><p id="how"></p><div class="act"><button id="add" class="alt" hidden>Installeer app</button></div></div></section>
-<section><h2 data-k="記">Goed om te weten</h2><p style="margin-top:10px">Zonder internet werken de kaart in 2D en 3D, alle plekken met tijden en telefoonnummers, het busschema, jullie lijst, de avondplanner, de Japanse kaartjes en routes die je eerder hebt berekend. Nieuwe routes, een route aanpassen onderweg en online reserveren hebben internet nodig.</p><p class="kl">Afstanden in de lijst zijn hemelsbreed. "Nu" rekent met de tijd in Japan. Grijze iconen zijn plekken die nu dicht zijn.</p><p class="kl">Plaatsgegevens en gebruikelijke openingstijden: Google Maps, 26 december 2026. Controleer tijden op de dag zelf. Reserveren gaat via de site van de zaak of een boekingssite.</p><p class="kl">Kaart: OpenFreeMap, © OpenMapTiles, gegevens van OpenStreetMap. Hoogte: Mapzen Terrain Tiles via AWS, met gegevens van onder andere JAXA, SRTM en GMTED. Looproutes: OSRM via FOSSGIS.</p></section>
+<section><h2 data-k="記">Goed om te weten</h2><p style="margin-top:10px">Zonder internet werken de kaart in 2D en 3D, alle plekken met tijden en telefoonnummers, het busschema, jullie lijst, de avondplanner, de Japanse kaartjes en routes die je eerder hebt berekend. Nieuwe routes, een route aanpassen onderweg en online reserveren hebben internet nodig.</p><p class="kl">Afstanden in de lijst zijn hemelsbreed. "Nu" rekent met de tijd in Japan. Grijze iconen zijn plekken die nu dicht zijn.</p><p class="kl">Plaatsgegevens en gebruikelijke openingstijden: Google Maps, 26 december 2026. Controleer tijden op de dag zelf. Reserveren gaat via de site van de zaak of een boekingssite.</p><p class="kl">Kaart: OpenFreeMap, © OpenMapTiles, gegevens van OpenStreetMap. Hoogte: Mapzen Terrain Tiles via AWS, met gegevens van onder andere JAXA, SRTM en GMTED. Looproutes: OSRM via FOSSGIS. Luchtfoto's: GSI Japan (国土地理院, naadloze luchtfoto), rond het dorp in de herfst gemaakt.</p></section>
 </div>
 </main>
 <dialog id="zd" aria-labelledby="zl"><p id="zl"></p><p id="zj" lang="ja"></p><p id="zr" style="font-size:17px"></p><p id="zt" class="kl"></p><div class="act"><button class="alt" id="zs">Spreek uit</button><button id="zx">Sluit</button></div></dialog>
@@ -458,17 +458,18 @@ const naarTaxi=()=>{if(location.hash==='#taxi')$('taxi').scrollIntoView()};addEv
 
 /* kaartgegevens: eerst van het toestel, anders van internet en meteen bewaren */
 const GEO='kaart-geo-1',OFM='https://tiles.openfreemap.org/',DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/';
+const FOTO='https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/';let sat=get('hakuba-sat',false);
 const key=u=>u.replace(/planet\/[^/]+\/(?=\d+\/)/,'planet/v/');
 const store=()=>'caches'in window?caches.open(GEO):Promise.resolve(null);
 const grab=async(u,signal,fresh)=>{const c=await store().catch(()=>null),k=key(u);
  if(!fresh&&u!==OFM+'planet'){const hit=c&&await c.match(k);if(hit)return hit}
  try{const r=await fetch(u,{signal});if(!r.ok)throw Error(r.status+' '+u);if(c)await c.put(k,r.clone()).catch(()=>{});return r}catch(e){const hit=c&&await c.match(k);if(hit)return hit;throw e}};
 const night=matchMedia('(prefers-color-scheme:dark)');
-const style=()=>{const n=night.matches,q=(a,b)=>n?b:a,Z=(...a)=>['interpolate',['exponential',1.5],['zoom'],...a],road=['match',['get','class'],['motorway','trunk','primary'],7,['secondary','tertiary'],5.5,['minor','service','track'],3.2,2.2],
+const style=()=>{const n=night.matches,h=(a,b)=>n?b:a,q=(a,b)=>n||sat?b:a,Z=(...a)=>['interpolate',['exponential',1.5],['zoom'],...a],road=['match',['get','class'],['motorway','trunk','primary'],7,['secondary','tertiary'],5.5,['minor','service','track'],3.2,2.2],
  name=['coalesce',['get','name:latin'],['get','name:nonlatin'],['get','name']],tx=(id,l,f,s,o={})=>({id,type:'symbol',source:'v','source-layer':l,...(f?{filter:f}:{}),layout:{'text-field':name,'text-font':['Noto Sans Bold'],'text-size':s,...o},paint:{'text-color':q('#17233d','#f3ecdd'),'text-halo-color':q('#fbf7ee','#14233f'),'text-halo-width':1.6}});
  const cls=(...c)=>['match',['get','class'],c,true,false];
- return{version:8,glyphs:OFM+'fonts/{fontstack}/{range}.pbf',sky:{'sky-color':q('#3a719f','#0e1935'),'horizon-color':q('#f0c9a6','#5d5a83'),'fog-color':q('#e8dfcd','#1a2b50'),'fog-ground-blend':.75,'horizon-fog-blend':.6,'sky-horizon-blend':.8},
- sources:{v:{type:'vector',url:OFM+'planet'},dem:{type:'raster-dem',tiles:[DEM+'{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13},hill:{type:'raster-dem',tiles:[DEM+'{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13},route:{type:'geojson',data:geo||{type:'FeatureCollection',features:[]}}},
+ return{version:8,glyphs:OFM+'fonts/{fontstack}/{range}.pbf',sky:{'sky-color':h('#3a719f','#0e1935'),'horizon-color':h('#f0c9a6','#5d5a83'),'fog-color':h('#e8dfcd','#1a2b50'),'fog-ground-blend':.75,'horizon-fog-blend':.6,'sky-horizon-blend':.8},
+ sources:{...(sat?{foto:{type:'raster',tiles:[FOTO+'{z}/{x}/{y}.jpg'],tileSize:devicePixelRatio>1.5?128:256,maxzoom:18}}:{}),v:{type:'vector',url:OFM+'planet'},dem:{type:'raster-dem',tiles:[DEM+'{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13},hill:{type:'raster-dem',tiles:[DEM+'{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13},route:{type:'geojson',data:geo||{type:'FeatureCollection',features:[]}}},
  layers:[{id:'bg',type:'background',paint:{'background-color':q('#f6f2e8','#33476e')}},
  {id:'wood',type:'fill',source:'v','source-layer':'landcover',filter:cls('wood'),paint:{'fill-color':q('#b9c6b6','#2a5550'),'fill-opacity':.85}},
  {id:'grass',type:'fill',source:'v','source-layer':'landcover',filter:cls('grass','farmland'),paint:{'fill-color':q('#e9e8d8','#3a5273')}},
@@ -486,19 +487,24 @@ const style=()=>{const n=night.matches,q=(a,b)=>n?b:a,Z=(...a)=>['interpolate',[
  {id:'house',type:'fill-extrusion',source:'v','source-layer':'building',minzoom:13.500,paint:{'fill-extrusion-color':q('#d9c7a6','#8496bd'),'fill-extrusion-height':['coalesce',['get','render_height'],5],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.92}},
  tx('street','transportation_name',cls('motorway','trunk','primary','secondary','tertiary','minor'),12,{'symbol-placement':'line','text-font':['Noto Sans Regular']}),
  tx('peak','mountain_peak',null,13,{'text-field':['concat','▲ ',name,['case',['has','ele'],['concat','\n',['to-string',['get','ele']],' m'],'']]}),
- {...tx('hamlet','place',cls('suburb','hamlet','neighbourhood','quarter'),12),minzoom:14.5},tx('town','place',cls('town','village'),15)]}};
+ {...tx('hamlet','place',cls('suburb','hamlet','neighbourhood','quarter'),12),minzoom:14.5},tx('town','place',cls('town','village'),15)].flatMap(l=>!sat?[l]:l.id==='bg'?[l,{id:'foto',type:'raster',source:'foto',paint:{'raster-fade-duration':150}}]:/^(wood|grass|shade|water|stream|case|house)$/.test(l.id)?[]:l.id==='road'?[{...l,paint:{...l.paint,'line-color':'#fffdf7','line-opacity':.38}}]:[l])}};
 let map=null;
 const MAIN=[137.8425,36.6974],cam=()=>threeD?{center:MAIN,zoom:13.6,pitch:55,bearing:-78}:{center:[137.8425,36.6964],zoom:13.8,pitch:0,bearing:0};
-const terrain=()=>map.setTerrain(threeD?{source:'dem',exaggeration:1.25}:null);
-const mode=(v,mv=true)=>{threeD=v;put('hakuba-3d',v);$('d2').setAttribute('aria-pressed',!v);$('d3').setAttribute('aria-pressed',v);if(map&&mv){if(map.isStyleLoaded())terrain();else map.once('idle',terrain);map.easeTo({...(({pitch,bearing})=>({pitch,bearing}))(cam()),duration:900})}};
+/* hoogte losmaken: anders blijft MapLibre 5.12 na 3D > 2D > 3D op hoogte 0 rekenen */
+const terrain=()=>{map.stop();map._elevationFreeze=false;map.setTerrain(threeD?{source:'dem',exaggeration:1.25}:null)};
+/* andere kaartlagen, zelfde uitsnede */
+let laadt=false;
+const wissel=()=>{if(laadt)return map.once('style.load',()=>setTimeout(wissel));const k={center:map.getCenter(),zoom:map.getZoom(),pitch:map.getPitch(),bearing:map.getBearing()};map.stop();map.setTerrain(null);laadt=true;map.setStyle(style(),{diff:false});map.once('style.load',()=>{laadt=false;if(!NV)map.jumpTo(k)})};
+const mode=(v,mv=true)=>{threeD=v;put('hakuba-3d',v);$('d2').setAttribute('aria-pressed',!v);$('d3').setAttribute('aria-pressed',v);if(map&&mv){if(!laadt&&map.style&&map.style._loaded)terrain();let k=0;const f=()=>{if(laadt)return map.once('style.load',()=>setTimeout(f));if(k++||threeD!==v)return;const{pitch,bearing}=cam();map.easeTo({pitch,bearing,duration:900})};if(v){map.once('idle',f);setTimeout(f,800)}else f()}};
 const boot=()=>{if(!window.maplibregl){$('map').innerHTML='<p style="padding:70px 18px">De kaart kon niet laden. Open de app een keer met internet.</p>';return}
  maplibregl.addProtocol('kaart',async(p,ac)=>{const r=await grab('https://'+p.url.slice(8),ac&&ac.signal);return{data:p.type==='json'?await r.json():await r.arrayBuffer()}});
- try{map=new maplibregl.Map({container:'map',style:style(),...cam(),minZoom:11.5,maxZoom:19,maxPitch:75,maxBounds:[[137.62,36.52],[138.05,36.88]],attributionControl:{compact:true},transformRequest:u=>/^https:\/\/(tiles\.openfreemap\.org|s3\.amazonaws\.com)\//.test(u)?{url:'kaart://'+u.slice(8)}:{url:u}})}catch(e){map=null;$('map').innerHTML='<p style="padding:70px 18px">Dit toestel kan de 3D-kaart niet tonen. De lijst en routes werken wel.</p><p style="padding:0 18px;font-size:13px;overflow-wrap:anywhere">'+esc(String(e&&e.message||e)).slice(0,200)+'</p>';return}
+ try{map=new maplibregl.Map({container:'map',style:style(),...cam(),minZoom:11.5,maxZoom:19,maxPitch:75,maxBounds:[[137.62,36.52],[138.05,36.88]],attributionControl:{compact:true},transformRequest:u=>/^https:\/\/(tiles\.openfreemap\.org|s3\.amazonaws\.com|cyberjapandata\.gsi\.go\.jp)\//.test(u)?{url:'kaart://'+u.slice(8)}:{url:u}})}catch(e){map=null;$('map').innerHTML='<p style="padding:70px 18px">Dit toestel kan de 3D-kaart niet tonen. De lijst en routes werken wel.</p><p style="padding:0 18px;font-size:13px;overflow-wrap:anywhere">'+esc(String(e&&e.message||e)).slice(0,200)+'</p>';return}
  map.addControl(new maplibregl.NavigationControl({visualizePitch:true,showZoom:!matchMedia('(pointer:coarse)').matches}),'top-right');
  map.addControl({onAdd(){const d=this.d=document.createElement('div');d.className='maplibregl-ctrl maplibregl-ctrl-group';d.innerHTML='<button id="home" aria-label="Overzicht van hotel tot Echoland"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button><button id="loc" aria-label="Mijn locatie"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>';return d},onRemove(){this.d.remove()}},'top-right');
- map.on('style.load',terrain);map.on('error',e=>console.warn(e.error&&e.error.message));
+ map.on('style.load',terrain);map.on('moveend',()=>{if(!NV&&map.getTerrain()){map._elevationFreeze=false;map.triggerRepaint()}});map.on('error',e=>console.warn(e.error&&e.error.message));
  const lab=()=>$('map').classList.toggle('lab',map.getZoom()>=17);map.on('zoom',lab);lab();map.on('move',later);map.on('idle',group);
- night.addEventListener('change',()=>map.setStyle(style()));
+ night.addEventListener('change',wissel);
+ map.addControl({onAdd(){const d=this.d=document.createElement('div');d.id='bron';d.className='maplibregl-ctrl bron';d.hidden=!sat;d.innerHTML='Luchtfoto: <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener" lang="ja">国土地理院</a>';return d},onRemove(){this.d.remove()}},'bottom-left');
  $('home').onclick=home;$('loc').onclick=()=>locate(1);new ResizeObserver(()=>map.resize()).observe($('map'))};
 const home=()=>map&&map.flyTo({...cam(),duration:900});
 const box=c=>{const b=new maplibregl.LngLatBounds();c.forEach(x=>b.extend(x));return b};
@@ -758,6 +764,10 @@ $('zx').onclick=()=>$('zd').close();$('zd').onclick=e=>{if(e.target===$('zd'))$(
 const tiles=(z,[w,s,e,n])=>{const N=2**z,X=l=>Math.floor((l+180)/360*N),Y=a=>{const r=a*Math.PI/180;return Math.floor((1-Math.asinh(Math.tan(r))/Math.PI)/2*N)},o=[];for(let x=X(w);x<=X(e);x++)for(let y=Y(n);y<=Y(s);y++)o.push(z+'/'+x+'/'+y);return o};
 const NEAR=[137.785,36.635,137.905,36.785],WIDE=[137.6,36.5,138.07,36.9];
 const ost=()=>{const d=get('hakuba-offline',null);$('os').textContent=d?`De kaart van Hakuba staat op dit toestel (${d.mb} MB, opgeslagen op ${d.on}). Je hebt er geen internet meer voor nodig.`:'Zet de hele kaart van Hakuba op je telefoon, van Iwatake tot Goryu en inclusief de bergen in 3D. Doe dit op wifi, voor vertrek.';$('dl').textContent=d?'Opnieuw downloaden':'Download kaart'};
+const DORP=[137.828,36.683,137.866,36.708],KERN=[137.835,36.687,137.850,36.706];
+const fotos=async()=>{const b=$('ds'),U=[];b.disabled=true;for(let z=12;z<=18;z++)for(const t of tiles(z,z<18?DORP:KERN))U.push(FOTO+t+'.jpg');let i=0,done=0,bad=0,size=0;const one=async()=>{while(i<U.length){const u=U[i++];let ok=false;for(let k=0;k<3&&!ok;k++)try{size+=(await(await grab(u)).arrayBuffer()).byteLength;ok=true}catch{await new Promise(r=>setTimeout(r,600))}if(!ok)bad++;done++;$('fs').textContent=`Bezig: ${done} van ${U.length} luchtfoto's`}};await Promise.all([one(),one(),one()]);
+$('fs').textContent=bad?'Niet alle luchtfoto\'s zijn gelukt. Controleer je internet en probeer het opnieuw.':`De luchtfoto's van het dorp staan op dit toestel (${(size/1e6).toFixed(1).replace('.',',')} MB).`;put('hakuba-fotos',bad?'':$('fs').textContent);b.disabled=false};
+if(get('hakuba-fotos',''))$('fs').textContent=get('hakuba-fotos','');
 const download=async()=>{const b=$('dl'),bar=$('pb').firstElementChild;b.disabled=true;$('pb').hidden=false;bar.style.width='0';
 try{if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});const tj=await (await grab(OFM+'planet',undefined,true)).json(),tpl=tj.tiles[0],U=[];
 for(let z=7;z<=14;z++)for(const t of tiles(z,z<13?WIDE:NEAR)){const[a,x,y]=t.split('/');U.push(tpl.replace('{z}',a).replace('{x}',x).replace('{y}',y));if(z<14)U.push(DEM+t+'.png')}
@@ -787,7 +797,7 @@ $('list').onclick=$('tl').onclick=$('card').onclick=e=>{const b=e.target.closest
 $('stops').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{up,del}=b.dataset;if(up)[R[up-1],R[up]]=[R[up],R[up-1]];else R.splice(+del,1);upd()};
 $('from').onchange=e=>{from=e.target.value;plan(1)};$('back').checked=back;$('back').onchange=e=>{back=e.target.checked;put('hakuba-back',back);plan(1)};$('clear').onclick=()=>{R=[];upd()};
 $('reset').onclick=()=>{S={...S,a:'',t:'',q:'',when:''};$('area').value='';$('q').value='';$('when').value='';$('plan').hidden=true;chips();card();list();home()};
-$('peek').onclick=()=>$('card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('d2').onclick=()=>mode(false);$('d3').onclick=()=>mode(true);$('ec').onclick=()=>map&&map.flyTo({...cam(),center:[137.8431,36.6910],zoom:16,duration:1200});$('dl').onclick=download;
+$('peek').onclick=()=>$('card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('d2').onclick=()=>mode(false);$('d3').onclick=()=>mode(true);$('sat').setAttribute('aria-pressed',sat);$('sat').onclick=()=>{sat=!sat;put('hakuba-sat',sat);$('sat').setAttribute('aria-pressed',sat);if(map){$('bron').hidden=!sat;if(map.isMoving()&&!NV)map.once('moveend',()=>setTimeout(wissel));else wissel()}};$('ds').onclick=fotos;$('ec').onclick=()=>map&&map.flyTo({...cam(),center:[137.8431,36.6910],zoom:16,duration:1200});$('dl').onclick=download;
 {let ev=null;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 $('inst').hidden=app;$('how').textContent=ios?'Installeer als app: tik in Safari op het deel-icoon en kies Zet op beginscherm. Download daarna de kaart in de geïnstalleerde app.':'Installeer als app via het menu van je browser: App installeren of Toevoegen aan startscherm.';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('add').hidden=false;$('how').textContent='Zet Hakuba kaart als app op je telefoon.'});addEventListener('appinstalled',()=>$('inst').hidden=true);$('add').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;$('add').hidden=true}}
